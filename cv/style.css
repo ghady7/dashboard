@@ -509,7 +509,8 @@ body.nav-open {
   font-size: 1.5rem;
   font-weight: 700;
   letter-spacing: -0.025em;
-  color: #ffffff !important;
+  color: #ffffff;
+  text-shadow: 0 0 25px rgba(255, 255, 255, 0.25);
 }
 .hero-identity-sep {
   color: var(--t-muted);
