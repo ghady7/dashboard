@@ -112,9 +112,29 @@
   /* 6. Motion */
   --ease-standard:     cubic-bezier(0.2, 0, 0, 1);
   --transition-fast:   150ms var(--ease-standard);
+  --transition-micro:  180ms var(--ease-standard);
   --transition-normal: 220ms var(--ease-standard);
 
   /* Native Browser UI Controls */
   accent-color: var(--accent);
   scrollbar-color: var(--border-strong) var(--bg-canvas);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --status-success:         #047857;
+  --status-success-bg:      rgba(4, 120, 87, 0.10);
+  --status-success-border:  rgba(4, 120, 87, 0.28);
+  --status-warning:         #B45309;
+  --status-warning-bg:      rgba(180, 83, 9, 0.10);
+  --status-warning-border:  rgba(180, 83, 9, 0.28);
+  --status-danger:          #B91C1C;
+  --status-danger-bg:       rgba(185, 28, 28, 0.08);
+  --status-danger-border:   rgba(185, 28, 28, 0.26);
+  --status-info:            #0369A1;
+  --status-info-bg:         rgba(3, 105, 161, 0.08);
+  --status-info-border:     rgba(3, 105, 161, 0.28);
+  --status-purple:          #7C3AED;
+  --status-purple-bg:       rgba(124, 58, 237, 0.10);
+  --status-purple-border:   rgba(124, 58, 237, 0.26);
 }

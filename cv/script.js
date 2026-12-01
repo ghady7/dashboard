@@ -29,22 +29,42 @@
   /* ═══════════════════════════════════════════════════════════
      1. THEME ENGINE — Dark / Light (System / LocalStorage)
      ═══════════════════════════════════════════════════════════ */
+  function syncThemeAria() {
+    if (!themeToggle) return;
+    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    themeToggle.setAttribute('aria-pressed', isLight ? 'true' : 'false');
+  }
+
   function initTheme() {
-    const saved = localStorage.getItem('gt-theme');
-    if (saved) {
+    let saved = null;
+    try {
+      saved = localStorage.getItem('gt-theme');
+    } catch {}
+    if (saved === 'light' || saved === 'dark') {
       document.documentElement.setAttribute('data-theme', saved);
     } else {
       // Respect user OS preference if no stored preference
       const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
       document.documentElement.setAttribute('data-theme', prefersDark ? 'dark' : 'light');
     }
+    syncThemeAria();
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'gt-theme' && (e.newValue === 'light' || e.newValue === 'dark')) {
+        document.documentElement.setAttribute('data-theme', e.newValue);
+        syncThemeAria();
+      }
+    });
   }
 
   function toggleTheme() {
     const current = document.documentElement.getAttribute('data-theme');
     const next    = current === 'dark' ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', next);
-    localStorage.setItem('gt-theme', next);
+    try {
+      localStorage.setItem('gt-theme', next);
+    } catch {}
+    syncThemeAria();
   }
 
   /* ═══════════════════════════════════════════════════════════
@@ -832,13 +852,31 @@
       const field = document.getElementById(fieldId);
       const error = document.getElementById(errorId);
       if (!field || !error) return;
-      field.classList.toggle('error', !!msg);
+      const hasError = !!msg;
+      field.classList.toggle('error', hasError);
+      if (hasError) {
+        field.setAttribute('aria-invalid', 'true');
+        field.setAttribute('aria-describedby', errorId);
+      } else {
+        field.removeAttribute('aria-invalid');
+        field.removeAttribute('aria-describedby');
+      }
       error.textContent = msg || '';
     }
+
+    [['name', 'nameError'], ['email', 'emailError'], ['message', 'messageError']].forEach(([fId, eId]) => {
+      const el = document.getElementById(fId);
+      if (el) {
+        el.addEventListener('input', () => {
+          if (el.classList.contains('error')) setFieldError(fId, eId, '');
+        });
+      }
+    });
 
     contactForm.addEventListener('submit', (e) => {
       e.preventDefault();
       let valid = true;
+      let firstInvalidId = null;
 
       const name    = document.getElementById('name').value.trim();
       const email   = document.getElementById('email').value.trim();
@@ -849,6 +887,7 @@
       if (!name) {
         setFieldError('name', 'nameError', 'Full name is required.');
         valid = false;
+        firstInvalidId = firstInvalidId || 'name';
       } else {
         setFieldError('name', 'nameError', '');
       }
@@ -856,9 +895,11 @@
       if (!email) {
         setFieldError('email', 'emailError', 'Business email is required.');
         valid = false;
+        firstInvalidId = firstInvalidId || 'email';
       } else if (!validateEmail(email)) {
         setFieldError('email', 'emailError', 'Enter a valid corporate email address.');
         valid = false;
+        firstInvalidId = firstInvalidId || 'email';
       } else {
         setFieldError('email', 'emailError', '');
       }
@@ -866,11 +907,16 @@
       if (!message) {
         setFieldError('message', 'messageError', 'Message details are required.');
         valid = false;
+        firstInvalidId = firstInvalidId || 'message';
       } else {
         setFieldError('message', 'messageError', '');
       }
 
-      if (!valid) return;
+      if (!valid) {
+        const firstEl = firstInvalidId && document.getElementById(firstInvalidId);
+        if (firstEl) firstEl.focus();
+        return;
+      }
 
       const submitBtn = document.getElementById('submitBtn');
       const btnText = submitBtn.querySelector('.btn-text');
