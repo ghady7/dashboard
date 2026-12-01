@@ -597,8 +597,7 @@
 
     buttons.forEach(btn => {
       btn.addEventListener('click', () => {
-        showToast('Preparing ATS CV for PDF export...', 'success', 2000);
-        setTimeout(() => window.print(), 120);
+        showToast('Downloading Ghady_Tayeh_CV.pdf...', 'success', 2000);
       });
     });
   }
