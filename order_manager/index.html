@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Big+Shoulders:opsz,wght@10..72,700..900&family=Poppins:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="index.css" />
@@ -23,32 +23,32 @@
 
     <style>
       .toolbar-date-pills { display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap; padding:0.5rem 1.25rem; border-top:1px solid var(--border-subtle); }
-      .date-pill-btn { padding:0.3rem 0.75rem; border-radius:var(--radius-sm); border:1px solid var(--border-subtle); background:transparent; color:var(--text-secondary); font-size:var(--text-xs); font-weight:600; cursor:pointer; font-family:inherit; transition:all var(--transition-fast); }
+      .date-pill-btn { padding:0.28rem 0.75rem; border-radius:20px; border:1px solid var(--border-subtle); background:transparent; color:var(--text-secondary); font-size:0.78rem; font-weight:600; cursor:pointer; font-family:inherit; transition:all 0.15s ease; }
       .date-pill-btn:hover { border-color:var(--nike-orange); color:var(--nike-orange); }
-      .date-pill-btn.active { background:var(--nike-orange); color:var(--text-on-accent); border-color:var(--nike-orange); }
-
-      /* Custom Date Range Container & Inputs (Identical to Analytics) */
+      .date-pill-btn.active { background:var(--nike-orange); color:#fff; border-color:var(--nike-orange); }
+      
+      /* Custom Date Range Pill Container & Inputs (Identical to Analytics) */
       .custom-date-container {
         display: inline-flex;
         align-items: center;
         gap: 0.45rem;
         background-color: var(--bg-card);
-        padding: 0.25rem 0.75rem;
-        border-radius: var(--radius-sm);
+        padding: 0.22rem 0.75rem;
+        border-radius: var(--radius-pill);
         border: 1px solid var(--border-subtle);
         margin-left: 0.25rem;
-        transition: border-color var(--transition-fast);
+        transition: border-color 0.15s ease;
       }
       .custom-date-container:hover,
       .custom-date-container:focus-within {
-        border-color: var(--border-focus);
+        border-color: var(--nike-orange);
       }
       .date-input-field {
         background: transparent;
         border: none;
         color: var(--text-primary);
-        font-family: var(--font-mono);
-        font-size: var(--text-xs);
+        font-family: inherit;
+        font-size: 0.78rem;
         font-weight: 500;
         color-scheme: dark;
         outline: none;
@@ -59,24 +59,24 @@
         cursor: pointer;
         filter: invert(0.85);
         opacity: 0.85;
-        transition: opacity var(--transition-fast);
+        transition: opacity 0.15s ease;
       }
       .date-input-field::-webkit-calendar-picker-indicator:hover {
         opacity: 1;
       }
 
-      .bulk-action-bar { display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap; padding:0.6rem 1.25rem; background:var(--accent-subtle); border-top:1px solid var(--accent-border); border-bottom:1px solid var(--accent-border); }
-
-      /* Custom Accessible Checkbox */
+      .bulk-action-bar { display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap; padding:0.6rem 1.25rem; background:rgba(255,85,0,0.07); border-top:1px solid rgba(255,85,0,0.2); border-bottom:1px solid rgba(255,85,0,0.2); }
+      
+      /* Modern Custom Nike Checkbox */
       .row-checkbox,
       #selectAllCheckbox {
         appearance: none;
         -webkit-appearance: none;
         width: 19px;
         height: 19px;
-        border: 1.5px solid var(--border-strong);
+        border: 1.5px solid rgba(255, 255, 255, 0.28);
         border-radius: 5px;
-        background-color: var(--bg-input);
+        background-color: rgba(255, 255, 255, 0.04);
         cursor: pointer;
         display: inline-flex;
         align-items: center;
@@ -84,7 +84,7 @@
         position: relative;
         vertical-align: middle;
         margin: 0 auto;
-        transition: border-color var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast);
+        transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
         outline: none;
         box-sizing: border-box;
       }
@@ -92,18 +92,16 @@
       .row-checkbox:hover,
       #selectAllCheckbox:hover {
         border-color: var(--nike-orange);
-        background-color: var(--accent-subtle);
-      }
-
-      .row-checkbox:focus-visible,
-      #selectAllCheckbox:focus-visible {
-        box-shadow: var(--focus-ring);
+        background-color: rgba(255, 85, 0, 0.12);
+        box-shadow: 0 0 8px rgba(255, 85, 0, 0.35);
+        transform: scale(1.08);
       }
 
       .row-checkbox:checked,
       #selectAllCheckbox:checked {
         background-color: var(--nike-orange);
         border-color: var(--nike-orange);
+        box-shadow: 0 2px 8px rgba(255, 85, 0, 0.45);
       }
 
       .row-checkbox:checked::after,
@@ -111,7 +109,7 @@
         content: "";
         width: 5px;
         height: 10px;
-        border: solid var(--text-on-accent);
+        border: solid #ffffff;
         border-width: 0 2px 2px 0;
         transform: rotate(45deg);
         margin-top: -2px;
@@ -120,19 +118,20 @@
       #selectAllCheckbox:indeterminate {
         background-color: var(--nike-orange);
         border-color: var(--nike-orange);
+        box-shadow: 0 2px 8px rgba(255, 85, 0, 0.45);
       }
 
       #selectAllCheckbox:indeterminate::after {
         content: "";
         width: 9px;
         height: 2.5px;
-        background-color: var(--text-on-accent);
+        background-color: #ffffff;
         border-radius: 1px;
       }
 
       /* Highlight Selected Table Row */
       tr.row-selected {
-        background: var(--accent-subtle) !important;
+        background: rgba(255, 85, 0, 0.08) !important;
       }
       tr.row-selected td:first-child {
         position: relative;
@@ -1447,7 +1446,7 @@
 
         const encodedMsg = encodeURIComponent(text);
         const waUrl = `https://api.whatsapp.com/send?phone=${cleanPhone}&text=${encodedMsg}`;
-        window.open(waUrl, "_blank", "noopener,noreferrer");
+        window.open(waUrl, "_blank");
 
         const toastMsg = activeWaTemplateType === "arrival"
           ? `WhatsApp sent & order marked "Ready for Pickup" for ${activeOrderForWa.customerName}!`

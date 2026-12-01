@@ -86,36 +86,11 @@
     const contactBtn = document.getElementById('copyContactEmailBtn');
 
     const copyHandler = async (btn) => {
-      let copied = false;
-      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-        try {
-          await navigator.clipboard.writeText(EMAIL_ADDRESS);
-          copied = true;
-        } catch {
-          copied = false;
-        }
-      }
-
-      if (!copied) {
-        // Fallback when clipboard permissions are blocked or context is non-HTTPS
-        try {
-          const ta = document.createElement('textarea');
-          ta.value = EMAIL_ADDRESS;
-          ta.setAttribute('readonly', '');
-          ta.style.position = 'fixed';
-          ta.style.top = '-9999px';
-          document.body.appendChild(ta);
-          ta.focus();
-          ta.select();
-          copied = document.execCommand('copy');
-          ta.remove();
-        } catch {
-          copied = false;
-        }
-      }
-
-      if (copied) {
+      try {
+        await navigator.clipboard.writeText(EMAIL_ADDRESS);
         showToast('Email copied to clipboard (' + EMAIL_ADDRESS + ')', 'success');
+        
+        // Temporary feedback on button if applicable
         const label = document.getElementById('heroEmailLabel');
         if (label && btn === heroBtn) {
           const original = label.textContent;
@@ -126,8 +101,29 @@
           contactBtn.textContent = 'Copied!';
           setTimeout(() => { contactBtn.textContent = original; }, 2200);
         }
-      } else {
-        showToast('Clipboard access blocked. Email: ' + EMAIL_ADDRESS, 'error');
+      } catch {
+        // Fallback for non-secure contexts
+        const ta = document.createElement('textarea');
+        ta.value = EMAIL_ADDRESS;
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        showToast('Email copied to clipboard (' + EMAIL_ADDRESS + ')', 'success');
+
+        const label = document.getElementById('heroEmailLabel');
+        if (label && btn === heroBtn) {
+          const original = label.textContent;
+          label.textContent = 'Copied to clipboard!';
+          setTimeout(() => { label.textContent = original; }, 2200);
+        } else if (contactBtn && btn === contactBtn) {
+          const original = contactBtn.textContent;
+          contactBtn.textContent = 'Copied!';
+          setTimeout(() => { contactBtn.textContent = original; }, 2200);
+        }
       }
     };
 
@@ -225,7 +221,7 @@
     function runCounter(el) {
       const target = parseFloat(el.dataset.target);
       const suffix = el.dataset.suffix || '';
-      const duration = 850;
+      const duration = 1400;
       const start = performance.now();
 
       function step(now) {
@@ -255,350 +251,25 @@
      7. PROJECT CATEGORY FILTERING
      ═══════════════════════════════════════════════════════════ */
   function setupProjectFilters() {
-    const tabs         = document.querySelectorAll('.filter-tab');
-    const items        = Array.from(document.querySelectorAll('.project-item'));
-    const techRow      = document.getElementById('cvTechFilterPills');
-    const visibleElem  = document.getElementById('cvVisibleCount');
-    const totalElem    = document.getElementById('cvTotalCount');
-    const noResults    = document.getElementById('cvNoResults');
+    const tabs  = document.querySelectorAll('.filter-tab');
+    const items = document.querySelectorAll('.project-item');
     if (!tabs.length || !items.length) return;
-
-    if (totalElem) totalElem.textContent = String(items.length);
-
-    let currentCategory = 'all';
-    let currentTech     = 'all';
-
-    // Normalize variant labels (e.g. "Python (Pandas)", "Power BI Desktop") into canonical stack pills
-    const normalizeTech = (raw) => raw.replace(/\s*\([^)]*\)/g, '').replace(/\s+Desktop$/i, '').trim();
-
-    // Derive tech-stack filter pills dynamically from .project-item .tech-tag elements in HTML
-    const techCounts = new Map();
-    items.forEach(item => {
-      const seen = new Set();
-      item.querySelectorAll('.tech-tag').forEach(tagEl => {
-        const label = normalizeTech(tagEl.textContent.trim());
-        const key = label.toLowerCase();
-        if (!label || seen.has(key)) return;
-        seen.add(key);
-        const entry = techCounts.get(key) || { label, count: 0 };
-        entry.count += 1;
-        techCounts.set(key, entry);
-      });
-    });
-
-    const recurringTechs = Array.from(techCounts.entries())
-      .filter(([, info]) => info.count >= 2)
-      .sort((a, b) => b[1].count - a[1].count || a[1].label.localeCompare(b[1].label));
-
-    const techPills = [];
-    if (techRow && recurringTechs.length) {
-      const prefix = document.createElement('span');
-      prefix.className = 'tech-filter-label';
-      prefix.textContent = 'Stack:';
-      techRow.appendChild(prefix);
-
-      const makePill = (key, label, count, isActive) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'tech-filter-pill' + (isActive ? ' active' : '');
-        btn.dataset.techFilter = key;
-        btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
-        btn.textContent = label + ' ';
-        const countSpan = document.createElement('span');
-        countSpan.className = 'tech-filter-count';
-        countSpan.textContent = String(count);
-        btn.appendChild(countSpan);
-        techRow.appendChild(btn);
-        techPills.push(btn);
-        return btn;
-      };
-
-      makePill('all', 'All Stacks', items.length, true);
-      recurringTechs.forEach(([key, info]) => makePill(key, info.label, info.count, false));
-    }
-
-    function applyFilters() {
-      let visibleCount = 0;
-      items.forEach(item => {
-        const category = item.dataset.category || '';
-        const itemTechs = Array.from(item.querySelectorAll('.tech-tag')).map(el => normalizeTech(el.textContent.trim()).toLowerCase());
-        const matchesCat = currentCategory === 'all' || category === currentCategory;
-        const matchesTech = currentTech === 'all' || itemTechs.includes(currentTech);
-
-        if (matchesCat && matchesTech) {
-          item.classList.remove('hidden');
-          if (item.classList.contains('reveal-pending')) {
-            item.classList.remove('reveal-pending');
-            item.classList.add('is-revealed');
-          }
-          visibleCount += 1;
-        } else {
-          item.classList.add('hidden');
-        }
-      });
-
-      if (visibleElem) visibleElem.textContent = String(visibleCount);
-      if (noResults) noResults.style.display = visibleCount === 0 ? 'block' : 'none';
-    }
 
     tabs.forEach(tab => {
       tab.addEventListener('click', () => {
-        tabs.forEach(t => {
-          t.classList.remove('active');
-          t.setAttribute('aria-selected', 'false');
-        });
+        tabs.forEach(t => t.classList.remove('active'));
         tab.classList.add('active');
-        tab.setAttribute('aria-selected', 'true');
-        currentCategory = tab.dataset.filter || 'all';
-        applyFilters();
-      });
-    });
 
-    techPills.forEach(pill => {
-      pill.addEventListener('click', () => {
-        techPills.forEach(p => {
-          p.classList.remove('active');
-          p.setAttribute('aria-pressed', 'false');
+        const filter = tab.dataset.filter;
+
+        items.forEach(item => {
+          const category = item.dataset.category;
+          if (filter === 'all' || category === filter) {
+            item.classList.remove('hidden');
+          } else {
+            item.classList.add('hidden');
+          }
         });
-        pill.classList.add('active');
-        pill.setAttribute('aria-pressed', 'true');
-        currentTech = pill.dataset.techFilter || 'all';
-        applyFilters();
-      });
-    });
-  }
-
-  function setupProjectCaseStudies() {
-    const modal = document.getElementById('projectModal');
-    const canDialog = modal && typeof modal.showModal === 'function';
-
-    if (!canDialog) {
-      // Progressive enhancement fallback: expand inline spec box if <dialog> is unavailable
-      document.querySelectorAll('.project-details-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const card = btn.closest('.project-item');
-          if (!card) return;
-          const expanded = card.classList.toggle('is-details-open');
-          btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
-          btn.textContent = expanded ? 'Hide Spec' : 'Case Study';
-        });
-      });
-      return;
-    }
-
-    const closeBtn       = document.getElementById('modalCloseBtn');
-    const modalCategory  = document.getElementById('modalCategory');
-    const modalImpact    = document.getElementById('modalImpact');
-    const modalPreview   = document.getElementById('modalPreview');
-    const modalTitle     = document.getElementById('modalTitle');
-    const modalDesc      = document.getElementById('modalDesc');
-    const modalSpecsWrap = document.getElementById('modalSpecsWrap');
-    const modalTechTags  = document.getElementById('modalTechTags');
-    const modalActions   = document.getElementById('modalActions');
-
-    let lastTrigger = null;
-    let pointerDownOnBackdrop = false;
-    let supportsDisplayTransition;
-
-    function canTransitionDisplay() {
-      if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
-      if (!window.CSS?.supports?.('transition-behavior', 'allow-discrete') || !document.body) {
-        return false;
-      }
-      const probe = document.createElement('div');
-      probe.style.cssText = 'transition: display 1s allow-discrete !important; display: block;';
-      document.body.appendChild(probe);
-      getComputedStyle(probe).display;
-      probe.style.display = 'none';
-      supportsDisplayTransition = getComputedStyle(probe).display === 'block';
-      probe.remove();
-      return supportsDisplayTransition;
-    }
-
-    async function closeModal() {
-      if (!modal.open) return;
-      const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
-      const supportsNativeExit = window.CSS?.supports?.('overlay', 'auto') && canTransitionDisplay();
-
-      if (!prefersReduced && !supportsNativeExit) {
-        modal.setAttribute('data-closing', '');
-        const animations = modal.getAnimations ? modal.getAnimations({ subtree: true }) : [];
-        if (animations.length > 0) {
-          await Promise.race([
-            Promise.allSettled(animations.map(a => a.finished)),
-            new Promise(r => setTimeout(r, 400))
-          ]);
-        }
-        if (!modal.hasAttribute('data-closing')) return;
-        modal.removeAttribute('data-closing');
-      }
-
-      modal.close();
-      if (lastTrigger && typeof lastTrigger.focus === 'function') {
-        lastTrigger.focus();
-        lastTrigger = null;
-      }
-    }
-
-    function openProjectModal(card, triggerEl) {
-      lastTrigger = triggerEl || card;
-      modal.removeAttribute('data-closing');
-
-      const pill    = card.querySelector('.project-meta-pill');
-      const impact  = card.querySelector('.project-impact-badge');
-      const title   = card.querySelector('.project-name');
-      const desc    = card.querySelector('.project-abstract');
-      const svg     = card.querySelector('.project-preview-media svg');
-      const specBox = card.querySelector('.project-spec-box');
-
-      if (modalCategory) modalCategory.textContent = pill ? pill.textContent.trim() : '';
-      if (modalImpact) {
-        modalImpact.textContent = impact ? impact.textContent.trim() : '';
-        modalImpact.style.display = impact ? 'inline-flex' : 'none';
-      }
-      if (modalTitle) modalTitle.textContent = title ? title.textContent.trim() : '';
-      if (modalDesc) modalDesc.textContent = desc ? desc.textContent.trim() : '';
-
-      if (modalPreview) {
-        modalPreview.replaceChildren();
-        if (svg) modalPreview.appendChild(svg.cloneNode(true));
-      }
-
-      if (modalSpecsWrap) {
-        modalSpecsWrap.replaceChildren();
-        if (specBox) modalSpecsWrap.appendChild(specBox.cloneNode(true));
-      }
-
-      if (modalTechTags) {
-        modalTechTags.replaceChildren();
-        card.querySelectorAll('.tech-tags .tech-tag').forEach(tag => {
-          modalTechTags.appendChild(tag.cloneNode(true));
-        });
-      }
-
-      if (modalActions) {
-        modalActions.replaceChildren();
-        card.querySelectorAll('.project-actions a').forEach(link => {
-          modalActions.appendChild(link.cloneNode(true));
-        });
-      }
-
-      modal.showModal();
-      if (closeBtn) closeBtn.focus();
-    }
-
-    document.querySelectorAll('.project-item').forEach(card => {
-      const detailsBtn = card.querySelector('.project-details-btn');
-      if (detailsBtn) {
-        detailsBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          openProjectModal(card, detailsBtn);
-        });
-      }
-
-      card.addEventListener('click', (e) => {
-        if (e.target.closest('a, button, input, select, textarea')) return;
-        openProjectModal(card, detailsBtn || card);
-      });
-    });
-
-    if (closeBtn) closeBtn.addEventListener('click', closeModal);
-
-    modal.addEventListener('cancel', (e) => {
-      e.preventDefault();
-      closeModal();
-    });
-
-    modal.addEventListener('pointerdown', (e) => {
-      pointerDownOnBackdrop = (e.target === modal);
-    });
-    modal.addEventListener('click', (e) => {
-      if (pointerDownOnBackdrop && e.target === modal) {
-        closeModal();
-      }
-      pointerDownOnBackdrop = false;
-    });
-  }
-
-  function setupScrollReveal() {
-    const targets = document.querySelectorAll('.project-item, .credential-card, .taxonomy-col');
-    if (!targets.length) return;
-
-    // Strictly gate behind prefers-reduced-motion: no-preference so content is never left hidden
-    const motionQuery = window.matchMedia && window.matchMedia('(prefers-reduced-motion: no-preference)');
-    if (!motionQuery || !motionQuery.matches || !('IntersectionObserver' in window)) {
-      return;
-    }
-
-    const revealElement = (el) => {
-      if (!el.classList.contains('reveal-pending')) return;
-      el.classList.remove('reveal-pending');
-      el.classList.add('is-revealed');
-      const cleanup = () => el.classList.remove('is-revealed');
-      el.addEventListener('transitionend', cleanup, { once: true });
-      setTimeout(cleanup, 460);
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          revealElement(entry.target);
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
-
-    const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
-    targets.forEach(el => {
-      const rect = el.getBoundingClientRect();
-      if (rect.top > viewportHeight * 0.92) {
-        el.classList.add('reveal-pending');
-        observer.observe(el);
-      }
-    });
-
-    const onMotionChange = (e) => {
-      if (!e.matches) {
-        observer.disconnect();
-        document.querySelectorAll('.reveal-pending').forEach(el => {
-          el.classList.remove('reveal-pending', 'is-revealed');
-        });
-      }
-    };
-
-    if (motionQuery.addEventListener) {
-      motionQuery.addEventListener('change', onMotionChange);
-    }
-  }
-
-  function setupTimelineFilters() {
-    const pills = document.querySelectorAll('.timeline-filter-pill');
-    const entries = document.querySelectorAll('#cvTimeline .role-entry');
-    if (!pills.length || !entries.length) return;
-
-    pills.forEach(pill => {
-      pill.addEventListener('click', () => {
-        pills.forEach(p => p.classList.remove('active'));
-        pill.classList.add('active');
-        const mode = pill.dataset.timelineFilter;
-        entries.forEach(entry => {
-          const kind = entry.dataset.kind;
-          entry.classList.toggle('hidden', mode !== 'all' && kind !== mode);
-        });
-      });
-    });
-  }
-
-  function setupDownloadCv() {
-    const buttons = [
-      document.getElementById('downloadCvBtn'),
-      document.getElementById('drawerDownloadCvBtn')
-    ].filter(Boolean);
-
-    buttons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        showToast('Preparing ATS CV for PDF export...', 'success', 2000);
-        setTimeout(() => window.print(), 120);
       });
     });
   }
@@ -607,10 +278,10 @@
      8. SCROLL SPY & NAVIGATION DOCK SYNC
      ═══════════════════════════════════════════════════════════ */
   function setupScrollSpy() {
-    const targets = document.querySelectorAll('#about, #projects, #cv-skills, #experience, #skills, #contact');
+    const sections = document.querySelectorAll('section[id]');
     const navItems = document.querySelectorAll('.nav-item');
     const dockItems = document.querySelectorAll('.dock-item[data-section]');
-    if (!targets.length || !window.IntersectionObserver) return;
+    if (!sections.length || !window.IntersectionObserver) return;
 
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
@@ -618,8 +289,7 @@
           const id = entry.target.id;
           navItems.forEach(item => {
             const href = item.getAttribute('href');
-            const matches = href === '#' + id || (href === '#cv-skills' && (id === 'experience' || id === 'skills'));
-            item.classList.toggle('active', matches);
+            item.classList.toggle('active', href === '#' + id);
           });
           dockItems.forEach(item => {
             const sec = item.getAttribute('data-section');
@@ -627,9 +297,9 @@
           });
         }
       });
-    }, { threshold: 0.2, rootMargin: '-12% 0px -45% 0px' });
+    }, { threshold: 0.25, rootMargin: '-10% 0px -40% 0px' });
 
-    targets.forEach(t => observer.observe(t));
+    sections.forEach(s => observer.observe(s));
   }
 
   /* ═══════════════════════════════════════════════════════════
@@ -793,18 +463,20 @@
       });
     });
 
-    // 4. Skills Taxonomy Accordion (Desktop & Mobile)
+    // 4. Skills Taxonomy Accordion (Mobile <= 768px)
     document.querySelectorAll('.taxonomy-col').forEach(col => {
       const header = col.querySelector('.col-header');
       if (!header) return;
 
       const toggleAction = () => {
+        if (window.innerWidth > 768) return;
         const isCurrentlyExpanded = col.classList.contains('is-expanded');
         col.classList.toggle('is-expanded', !isCurrentlyExpanded);
         header.setAttribute('aria-expanded', !isCurrentlyExpanded ? 'true' : 'false');
       };
 
       header.addEventListener('click', (e) => {
+        if (window.innerWidth > 768) return;
         e.preventDefault();
         e.stopPropagation();
         toggleAction();
@@ -919,10 +591,6 @@
     setupTelemetryLogStream();
     setupCounters();
     setupProjectFilters();
-    setupProjectCaseStudies();
-    setupScrollReveal();
-    setupTimelineFilters();
-    setupDownloadCv();
     setupScrollSpy();
     setupMobileMenu();
     setupSmoothScroll();
