@@ -3,17 +3,30 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#090a0c" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0B0F17" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
   <meta name="description" content="Ghady Tayeh — Data Analyst & Business Intelligence Specialist. Computer Science graduate specializing in Power BI executive dashboards, advanced SQL modeling, exploratory data analysis, and predictive customer analytics.">
   <meta name="keywords" content="Ghady Tayeh, Data Analyst, Business Intelligence, Power BI, DAX, SQL Server, Python, Data Analytics, Lebanon, Star Schema, Churn Analytics, Exploratory Data Analysis">
   <meta name="author" content="Ghady Tayeh">
   <title>Ghady Tayeh — Data Analyst &amp; Business Intelligence Specialist</title>
 
-  <!-- Typography: Space Grotesk (Editorial Headers) + Inter (Crisp Body) + JetBrains Mono (Technical Spec) -->
+  <!-- Instant Theme Restoration -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('gt-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Typography: Inter (UI & Body) + JetBrains Mono (Metrics, Tags & Code) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- EmailJS Integration -->
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
@@ -33,7 +46,7 @@
   <div class="nav-backdrop" id="navBackdrop" aria-hidden="true"></div>
 
   <!-- ═══════════════════════════════════════════════════════════
-       EXECUTIVE MASTHEAD / NAVIGATION BAR
+       1. STICKY TOP NAVIGATION — Glassmorphic Header
        ═══════════════════════════════════════════════════════════ -->
   <header class="masthead" id="masthead">
     <div class="masthead-inner container">
@@ -50,18 +63,20 @@
       </div>
 
       <!-- Segmented Navigation Links -->
-      <nav class="masthead-nav" id="mastheadNav" aria-label="Primary navigation">
+      <nav class="masthead-nav" id="mastheadNav" aria-label="Primary">
         <ul class="nav-list" id="navList">
           <li><a href="#about" class="nav-item">About</a></li>
-          <li><a href="#experience" class="nav-item">Experience</a></li>
           <li><a href="#projects" class="nav-item">Projects</a></li>
-          <li><a href="#skills" class="nav-item">Skills</a></li>
-          <li><a href="#education" class="nav-item">Credentials</a></li>
+          <li><a href="#cv-skills" class="nav-item">CV &amp; Skills</a></li>
           <li><a href="#contact" class="nav-item">Contact</a></li>
         </ul>
 
         <!-- Mobile Drawer Auxiliary Actions -->
         <div class="nav-drawer-footer">
+          <button type="button" class="btn-download-cv nav-drawer-cv" id="drawerDownloadCvBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Download CV</span>
+          </button>
           <a href="../index.html" class="action-btn action-hub nav-drawer-hub" title="Open interactive portfolio hub">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
             <span>Dashboard Hub</span>
@@ -85,6 +100,11 @@
           <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         </button>
 
+        <button class="btn-download-cv" id="downloadCvBtn" type="button" title="Print or Save ATS-Compliant CV as PDF">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Download CV</span>
+        </button>
+
         <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mastheadNav">
           <span class="bar bar-1"></span>
           <span class="bar bar-2"></span>
@@ -97,23 +117,25 @@
   <!-- ═══════════════════════════════════════════════════════════
        MAIN CONTENT
        ═══════════════════════════════════════════════════════════ -->
-  <main id="main">
+  <main id="main" tabindex="-1">
 
-    <!-- HERO: Asymmetric Editorial Split with Architecture Inspector -->
+    <!-- 2. COMPACT HERO HEADER: Left-Aligned Positioning + Architecture Inspector -->
     <section class="hero-section" id="hero">
       <div class="container hero-grid">
-        
+
         <!-- Left: Concrete Executive Positioning -->
         <div class="hero-primary">
-          <div class="hero-identity-tag">
-            <span class="hero-person-name">Ghady Tayeh</span>
-            <span class="hero-identity-sep" aria-hidden="true">&bull;</span>
-            <span class="hero-identity-role">Curriculum Vitae</span>
-          </div>
+          <div class="hero-top-meta">
+            <div class="hero-identity-tag">
+              <span class="hero-person-name">Ghady Tayeh</span>
+              <span class="hero-identity-sep" aria-hidden="true">&bull;</span>
+              <span class="hero-identity-role">Curriculum Vitae</span>
+            </div>
 
-          <div class="position-badge">
-            <span class="badge-accent">ACTIVE ROLE</span>
-            <span class="badge-text">IT Support Specialist at Le Royal Hotel</span>
+            <div class="position-badge">
+              <span class="badge-accent">ACTIVE ROLE</span>
+              <span class="badge-text">IT Support Specialist at Le Royal Hotel</span>
+            </div>
           </div>
 
           <h1 class="hero-headline">
@@ -124,16 +146,27 @@
             I transform complex transactional datasets into high-impact executive dashboards, predictive customer models, and strategic business intelligence. Computer Science graduate (GPA 88/100) certified by Google in Data Analytics, specializing in Power BI, advanced SQL, exploratory data analysis, and dimensional modeling.
           </p>
 
+          <!-- Core Skill Badges -->
+          <div class="hero-skill-badges" aria-label="Core technical skills">
+            <span class="hero-skill-chip">Power BI &amp; DAX</span>
+            <span class="hero-skill-chip">MS SQL Server</span>
+            <span class="hero-skill-chip">Python (Pandas / Scikit-Learn)</span>
+            <span class="hero-skill-chip">Star Schema Modeling</span>
+            <span class="hero-skill-chip">Statistical EDA</span>
+          </div>
+
           <div class="hero-actions">
             <a href="#projects" class="btn btn-primary">
-              <span>Explore Projects</span>
+              <span>View Projects</span>
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
             </a>
             <button class="btn btn-secondary" id="copyHeroEmailBtn" type="button" aria-label="Copy email address to clipboard">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
               <span id="heroEmailLabel">Ghadytayeh7@gmail.com</span>
             </button>
-            <a href="#contact" class="btn btn-tertiary">Direct Inquiry</a>
+            <a href="#contact" class="btn btn-outline">Direct Inquiry</a>
+            <a href="https://github.com/ghady7" target="_blank" rel="noopener noreferrer" class="btn btn-outline">GitHub &nearr;</a>
+            <a href="https://www.linkedin.com/in/ghady-tayeh-a0711a339" target="_blank" rel="noopener noreferrer" class="btn btn-outline">LinkedIn &nearr;</a>
           </div>
 
           <!-- Quantitative Performance Metrics -->
@@ -184,7 +217,7 @@
               <!-- Tab Content 1: Pipeline Flow -->
               <div class="terminal-body active" id="tab-pipeline">
                 <div class="pipeline-flow">
-                  
+
                   <div class="flow-stage">
                     <div class="stage-tag">INGESTION &amp; RAW SOURCES</div>
                     <div class="stage-card">
@@ -295,7 +328,7 @@ ChurnRate% =
             <p class="lead-text">
               I am a Data Analyst, Business Intelligence Specialist, and Computer Science graduate based in Nahr Ibrahim, Lebanon. Graduating with an <strong>88/100 GPA in Computer Science</strong>, I specialize in transforming raw, siloed transactional datasets into actionable executive dashboards, customer churn models, and dimensional data warehouses.
             </p>
-            
+
             <div class="about-extended" id="aboutExtended">
               <p>
                 My focus is bridging the gap between raw business records and strategic decision-making. At <strong>Le Royal Hotel</strong>, I oversee enterprise IT systems, audit transactional POS and inventory data flows, and build operational tracking structures. In my analytical projects, I architect Microsoft SQL Server star schemas, calculate advanced DAX measures, conduct multivariate exploratory data analysis, and train predictive machine learning models.
@@ -312,19 +345,19 @@ ChurnRate% =
 
             <div class="meta-links-group">
               <a href="mailto:Ghadytayeh7@gmail.com" class="meta-link">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
                 <span>Ghadytayeh7@gmail.com</span>
               </a>
               <a href="tel:+96176966369" class="meta-link">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.56 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.56 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
                 <span>+961 76 966 369</span>
               </a>
-              <a href="https://www.linkedin.com/in/ghady-tayeh-a0711a339" target="_blank" rel="noopener" class="meta-link">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+              <a href="https://www.linkedin.com/in/ghady-tayeh-a0711a339" target="_blank" rel="noopener noreferrer" class="meta-link">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
                 <span>linkedin.com/in/ghady-tayeh</span>
               </a>
-              <a href="https://github.com/ghady7" target="_blank" rel="noopener" class="meta-link">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+              <a href="https://github.com/ghady7" target="_blank" rel="noopener noreferrer" class="meta-link">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
                 <span>github.com/ghady7</span>
               </a>
             </div>
@@ -360,172 +393,16 @@ ChurnRate% =
     </section>
 
     <!-- ═══════════════════════════════════════════════════════════
-         WORK EXPERIENCE: Structured Career Dossier
+         3. FEATURED PROJECTS GRID: Responsive Auto-Fit Showcase
          ═══════════════════════════════════════════════════════════ -->
-    <section class="content-section section-bordered" id="experience">
-      <div class="container">
-        <div class="section-lead-row">
-          <div class="section-label">02 / TRACK RECORD</div>
-          <h2 class="section-heading">Professional Work Experience.</h2>
-        </div>
-
-        <div class="experience-dossier">
-          
-          <!-- Role 1: Le Royal Hotel -->
-          <article class="role-entry current">
-            <div class="role-timeline-meta">
-              <span class="meta-period">Sep 2025 &mdash; Present</span>
-              <span class="meta-tag tag-active">Current Position</span>
-            </div>
-            <div class="role-content">
-              <div class="role-header">
-                <h3 class="role-title">IT Support Specialist</h3>
-                <div class="role-employer">
-                  <span class="employer-name">Le Royal Hotel</span>
-                  <span class="employer-location">&bull; Dbayeh, Lebanon</span>
-                </div>
-              </div>
-              <ul class="role-deliverables">
-                <li>Direct daily IT operations and data integrity across 5-star hospitality infrastructure, auditing transactional records across Micros POS, PMS, and inventory databases.</li>
-                <li>Build automated SharePoint reporting dashboards tracking equipment maintenance schedules, department service SLAs, and hardware lifecycle metrics.</li>
-                <li>Perform systematic root-cause diagnostics on database sync anomalies, optimizing SQL transaction performance and ensuring 99.9% POS operational uptime.</li>
-                <li>Coordinate multi-departmental data workflows between food &amp; beverage, banqueting, and front desk, training staff on secure transactional procedures.</li>
-              </ul>
-              <div class="role-tech-tags">
-                <span class="t-tag">POS Data Auditing</span>
-                <span class="t-tag">Transactional Systems</span>
-                <span class="t-tag">Database Diagnostics</span>
-                <span class="t-tag">SharePoint Reporting</span>
-                <span class="t-tag">System Reliability</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Role 2: LeadersMaker Academy -->
-          <article class="role-entry">
-            <div class="role-timeline-meta">
-              <span class="meta-period">Aug 2025 &mdash; Sep 2025</span>
-            </div>
-            <div class="role-content">
-              <div class="role-header">
-                <h3 class="role-title">AI Research Specialist</h3>
-                <div class="role-employer">
-                  <span class="employer-name">LeadersMaker Academy</span>
-                  <span class="employer-location">&bull; Research &amp; Development</span>
-                </div>
-              </div>
-              <ul class="role-deliverables">
-                <li>Conducted quantitative benchmarking on NLP model evaluation datasets, evaluating output accuracy and variance across structured testing matrices.</li>
-              </ul>
-              <div class="role-collapsible" id="role2Collapsible">
-                <ul class="role-deliverables role-deliverables-extra">
-                  <li>Built automated data extraction scripts converting unstructured academic texts and research papers into structured analytical datasets.</li>
-                  <li>Established statistical verification protocols to validate prompt output consistency and eliminate hallucination anomalies.</li>
-                </ul>
-                <div class="role-tech-tags">
-                  <span class="t-tag">Quantitative Benchmarking</span>
-                  <span class="t-tag">NLP Evaluation</span>
-                  <span class="t-tag">Dataset Curation</span>
-                  <span class="t-tag">Automated Pipelines</span>
-                  <span class="t-tag">Statistical Analysis</span>
-                </div>
-              </div>
-              <button class="role-toggle-btn" id="role2ToggleBtn" type="button" aria-expanded="false" aria-controls="role2Collapsible" aria-label="Toggle full role deliverables on mobile">
-                <span class="toggle-label">More deliverables &amp; tech</span>
-                <svg class="toggle-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-              </button>
-            </div>
-          </article>
-
-          <!-- Role 3: Sidewalks Group -->
-          <article class="role-entry">
-            <div class="role-timeline-meta">
-              <span class="meta-period">Oct 2022 &mdash; Jul 2025</span>
-              <span class="meta-tag">2 yrs 10 mos</span>
-            </div>
-            <div class="role-content">
-              <div class="role-header">
-                <h3 class="role-title">Team Leader</h3>
-                <div class="role-employer">
-                  <span class="employer-name">Sidewalks Group</span>
-                  <span class="employer-location">&bull; Operations Leadership</span>
-                </div>
-              </div>
-              <ul class="role-deliverables">
-                <li>Directed operations teams while establishing quantitative KPI tracking models to monitor throughput, productivity metrics, and schedule compliance.</li>
-              </ul>
-              <div class="role-collapsible" id="role3Collapsible">
-                <ul class="role-deliverables role-deliverables-extra">
-                  <li>Supervised supply chain operations, inventory database auditing, and daily resource allocations across high-turnover retail cycles.</li>
-                  <li>Analyzed customer retention trends and sales velocity, formulating data-backed promotional strategies that consistently exceeded quarterly revenue targets.</li>
-                </ul>
-                <div class="role-tech-tags">
-                  <span class="t-tag">KPI Modeling</span>
-                  <span class="t-tag">Inventory Analytics</span>
-                  <span class="t-tag">Retention Modeling</span>
-                  <span class="t-tag">Operations Leadership</span>
-                  <span class="t-tag">Revenue Strategy</span>
-                </div>
-              </div>
-              <button class="role-toggle-btn" id="role3ToggleBtn" type="button" aria-expanded="false" aria-controls="role3Collapsible" aria-label="Toggle full role deliverables on mobile">
-                <span class="toggle-label">More deliverables &amp; tech</span>
-                <svg class="toggle-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-              </button>
-            </div>
-          </article>
-
-          <!-- Role 4: ABC Lebanon -->
-          <article class="role-entry">
-            <div class="role-timeline-meta">
-              <span class="meta-period">Aug 2024 &mdash; Sep 2024</span>
-              <span class="meta-tag">Internship</span>
-            </div>
-            <div class="role-content">
-              <div class="role-header">
-                <h3 class="role-title">IT Specialist &mdash; Intern</h3>
-                <div class="role-employer">
-                  <span class="employer-name">ABC Lebanon</span>
-                  <span class="employer-location">&bull; Enterprise IT Division</span>
-                </div>
-              </div>
-              <ul class="role-deliverables">
-                <li>Audited corporate retail transactional data flows between Merchandising Management System (MMS), JD Edwards (JDE) ERP, and store POS registers.</li>
-              </ul>
-              <div class="role-collapsible" id="role4Collapsible">
-                <ul class="role-deliverables role-deliverables-extra">
-                  <li>Assisted senior database administrators in evaluating data warehouse query performance, index health checks, and routine automated batch execution.</li>
-                  <li>Collaborated with business intelligence specialists in validating retail data extracts and deploying Power BI executive sales reports.</li>
-                </ul>
-                <div class="role-tech-tags">
-                  <span class="t-tag">Enterprise ERP (JDE)</span>
-                  <span class="t-tag">MMS Retail Data</span>
-                  <span class="t-tag">Transactional Auditing</span>
-                  <span class="t-tag">Power BI Reporting</span>
-                  <span class="t-tag">SQL Warehousing</span>
-                </div>
-              </div>
-              <button class="role-toggle-btn" id="role4ToggleBtn" type="button" aria-expanded="false" aria-controls="role4Collapsible" aria-label="Toggle full role deliverables on mobile">
-                <span class="toggle-label">More deliverables &amp; tech</span>
-                <svg class="toggle-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-              </button>
-            </div>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══════════════════════════════════════════════════════════
-         PROJECTS: Engineering Case Studies
-         ═══════════════════════════════════════════════════════════ -->
-    <section class="content-section" id="projects">
+    <section class="content-section section-bordered" id="projects">
       <div class="container">
         <div class="section-lead-row section-split-header">
           <div>
-            <div class="section-label">03 / CASE STUDIES</div>
+            <div class="section-label">02 / CASE STUDIES</div>
             <h2 class="section-heading">Featured Data Analytics Projects.</h2>
           </div>
-          
+
           <!-- Category Filter Tabs -->
           <div class="project-filter-tabs" role="tablist" aria-label="Filter projects">
             <button class="filter-tab active" type="button" role="tab" aria-selected="true" data-filter="all">All Analytics (5)</button>
@@ -534,212 +411,376 @@ ChurnRate% =
           </div>
         </div>
 
+        <!-- Dynamically Derived Tech-Stack Filter Pills & Live Counter -->
+        <div class="project-controls-bar">
+          <div class="tech-filter-row" id="cvTechFilterPills" role="group" aria-label="Filter projects by technology stack"></div>
+          <div class="cv-results-indicator" aria-live="polite">
+            Showing <span id="cvVisibleCount">5</span> of <span id="cvTotalCount">5</span> projects
+          </div>
+        </div>
+
         <div class="projects-grid">
 
           <!-- Project 1: Global Electronics Retailer Pipeline -->
           <article class="project-item" data-category="bi">
-            <div class="project-head">
-              <div class="project-meta-pill">ENTERPRISE WAREHOUSING &middot; OMNICHANNEL BI</div>
+            <div class="project-preview">
+              <span class="project-meta-pill">ENTERPRISE WAREHOUSING &middot; OMNICHANNEL BI</span>
               <span class="project-id">01</span>
-            </div>
-
-            <h3 class="project-name">Global Electronics Retailer &mdash; Analytics Pipeline</h3>
-
-            <p class="project-abstract">
-              Enterprise-grade end-to-end analytics engineering pipeline and executive Power BI solution analyzing 62,884 transactions, 26,326 orders, and $55.76M gross revenue across multinational retail operations. Conducted Excel forensic auditing, engineered automated Python cleaning with encoding defense, built SQL Server analytical views (<code>vw_sales_enriched</code>) and window-function KPIs, and deployed an executive Power BI dashboard tracking revenue trajectories, product margins (58.58%), and omnichannel performance.
-            </p>
-
-            <div class="project-spec-box">
-              <div class="spec-row">
-                <span class="spec-k">ARCHITECTURE</span>
-                <span class="spec-v">Excel Forensic Audit &rarr; Python Defensive ETL &rarr; SQL Server Data Warehouse &rarr; Power BI KPIs</span>
-              </div>
-              <div class="spec-row">
-                <span class="spec-k">ANALYTICS SCALE</span>
-                <span class="spec-v">62.8K+ Records &bull; $55.76M Revenue &bull; $32.66M Profit &bull; 67 Stores Across US &amp; Global</span>
-              </div>
-              <div class="spec-row highlight">
-                <span class="spec-k">KEY INSIGHTS</span>
-                <span class="spec-v">Modeled 58.58% profit margin &bull; Isolated top performing omnichannel product categories</span>
-              </div>
-              <div class="spec-row">
-                <span class="spec-k">TECH STACK</span>
-                <span class="spec-v">SQL Server (T-SQL), Python (Pandas), Microsoft Excel, Power BI Desktop, Star Schema</span>
+              <div class="project-preview-media">
+                <svg viewBox="0 0 320 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <rect width="320" height="180" fill="var(--bg-subtle)"/>
+                  <rect x="24" y="106" width="24" height="44" rx="3" fill="var(--border-strong)"/>
+                  <rect x="56" y="88" width="24" height="62" rx="3" fill="var(--accent)" fill-opacity="0.5"/>
+                  <rect x="88" y="72" width="24" height="78" rx="3" fill="var(--accent)" fill-opacity="0.75"/>
+                  <rect x="120" y="50" width="24" height="100" rx="3" fill="var(--accent)"/>
+                  <rect x="152" y="64" width="24" height="86" rx="3" fill="var(--success)"/>
+                  <rect x="192" y="50" width="104" height="100" rx="6" fill="var(--surface)" stroke="var(--accent-border)"/>
+                  <text x="204" y="72" fill="var(--t-muted)" font-family="JetBrains Mono, monospace" font-size="8">GROSS REVENUE</text>
+                  <text x="204" y="96" fill="var(--t-primary)" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700">$55.76M</text>
+                  <text x="204" y="118" fill="var(--success)" font-family="JetBrains Mono, monospace" font-size="8.5">58.58% MARGIN</text>
+                  <text x="204" y="136" fill="var(--t-muted)" font-family="JetBrains Mono, monospace" font-size="8">62.8K+ RECORDS</text>
+                </svg>
               </div>
             </div>
 
-            <div class="project-actions">
-              <a href="https://github.com/ghady7/global-electronic-retailer" target="_blank" rel="noopener" class="btn btn-sm btn-outline">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-                <span>GitHub Repository &nearr;</span>
-              </a>
-              <a href="../index.html" class="btn btn-sm btn-ghost">Interactive Hub Spec &nearr;</a>
+            <div class="project-card-body">
+              <div class="project-title-row">
+                <h3 class="project-name">Global Electronics Retailer &mdash; Analytics Pipeline</h3>
+                <span class="project-impact-badge">$55.76M Rev</span>
+              </div>
+
+              <p class="project-abstract">
+                Enterprise-grade end-to-end analytics engineering pipeline and executive Power BI solution analyzing 62,884 transactions, 26,326 orders, and $55.76M gross revenue across multinational retail operations. Conducted Excel forensic auditing, engineered automated Python cleaning with encoding defense, built SQL Server analytical views (<code>vw_sales_enriched</code>) and window-function KPIs, and deployed an executive Power BI dashboard tracking revenue trajectories, product margins (58.58%), and omnichannel performance.
+              </p>
+
+              <div class="tech-tags">
+                <span class="tech-tag">SQL Server (T-SQL)</span>
+                <span class="tech-tag">Python (Pandas)</span>
+                <span class="tech-tag">Microsoft Excel</span>
+                <span class="tech-tag">Power BI Desktop</span>
+                <span class="tech-tag">Star Schema</span>
+              </div>
+
+              <div class="project-case-details" id="projSpec1">
+                <div class="project-spec-box">
+                  <div class="spec-row">
+                    <span class="spec-k">ARCHITECTURE</span>
+                    <span class="spec-v">Excel Forensic Audit &rarr; Python Defensive ETL &rarr; SQL Server Data Warehouse &rarr; Power BI KPIs</span>
+                  </div>
+                  <div class="spec-row">
+                    <span class="spec-k">ANALYTICS SCALE</span>
+                    <span class="spec-v">62.8K+ Records &bull; $55.76M Revenue &bull; $32.66M Profit &bull; 67 Stores Across US &amp; Global</span>
+                  </div>
+                  <div class="spec-row highlight">
+                    <span class="spec-k">KEY INSIGHTS</span>
+                    <span class="spec-v">Modeled 58.58% profit margin &bull; Isolated top performing omnichannel product categories</span>
+                  </div>
+                  <div class="spec-row">
+                    <span class="spec-k">TECH STACK</span>
+                    <span class="spec-v">SQL Server (T-SQL), Python (Pandas), Microsoft Excel, Power BI Desktop, Star Schema</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="project-actions">
+                <a href="https://github.com/ghady7/global-electronic-retailer" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                  <span>GitHub Repository &nearr;</span>
+                </a>
+                <a href="../index.html" class="btn btn-sm btn-ghost">Interactive Hub Spec &nearr;</a>
+                <button type="button" class="btn btn-sm btn-ghost project-details-btn" aria-expanded="false" aria-controls="projSpec1">Case Study</button>
+              </div>
             </div>
           </article>
 
           <!-- Project 2: Olist E-Commerce Churn Analytics -->
           <article class="project-item" data-category="bi">
-            <div class="project-head">
-              <div class="project-meta-pill">CUSTOMER ANALYTICS &middot; BUSINESS INTELLIGENCE</div>
+            <div class="project-preview">
+              <span class="project-meta-pill">CUSTOMER ANALYTICS &middot; BUSINESS INTELLIGENCE</span>
               <span class="project-id">02</span>
-            </div>
-
-            <h3 class="project-name">Olist E-Commerce Churn &amp; Revenue Analytics</h3>
-
-            <p class="project-abstract">
-              End-to-end customer churn modeling and revenue optimization platform analyzing 100,000+ Brazilian e-commerce transactions. Engineered automated SQL Server staging and star-schema dimensional tables, calculated RFM (Recency, Frequency, Monetary) segmentation matrices in Python, and published multi-tab interactive Power BI executive dashboards tracking churn probability, delivery lag, and product category margin drift.
-            </p>
-
-            <div class="project-spec-box">
-              <div class="spec-row">
-                <span class="spec-k">ARCHITECTURE</span>
-                <span class="spec-v">Raw Relational Data &rarr; SQL Staging &rarr; Dim/Fact Tables &rarr; DAX Measures</span>
-              </div>
-              <div class="spec-row">
-                <span class="spec-k">ANALYTICS SCALE</span>
-                <span class="spec-v">100K+ Orders &bull; 9 Relational Tables &bull; RFM Segmentation Matrix</span>
-              </div>
-              <div class="spec-row highlight">
-                <span class="spec-k">KEY INSIGHTS</span>
-                <span class="spec-v">Identified top delivery lag drivers &bull; 14.2% high-value customer churn risk isolated</span>
-              </div>
-              <div class="spec-row">
-                <span class="spec-k">TECH STACK</span>
-                <span class="spec-v">SQL Server, Python (Pandas), Star Schema, Power BI, DAX Modeling</span>
+              <div class="project-preview-media">
+                <svg viewBox="0 0 320 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <rect width="320" height="180" fill="var(--bg-subtle)"/>
+                  <rect x="24" y="48" width="44" height="44" rx="4" fill="var(--accent)" fill-opacity="0.85"/>
+                  <rect x="74" y="48" width="44" height="44" rx="4" fill="var(--accent)" fill-opacity="0.55"/>
+                  <rect x="124" y="48" width="44" height="44" rx="4" fill="var(--accent)" fill-opacity="0.28"/>
+                  <rect x="24" y="98" width="44" height="44" rx="4" fill="var(--success)" fill-opacity="0.72"/>
+                  <rect x="74" y="98" width="44" height="44" rx="4" fill="var(--accent)" fill-opacity="0.4"/>
+                  <rect x="124" y="98" width="44" height="44" rx="4" fill="var(--status-warning)" fill-opacity="0.65"/>
+                  <rect x="188" y="48" width="108" height="94" rx="6" fill="var(--surface)" stroke="var(--border)"/>
+                  <text x="200" y="72" fill="var(--t-muted)" font-family="JetBrains Mono, monospace" font-size="8">RFM COHORT</text>
+                  <text x="200" y="96" fill="var(--t-primary)" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700">100K+</text>
+                  <text x="200" y="118" fill="var(--status-warning)" font-family="JetBrains Mono, monospace" font-size="8.5">14.2% CHURN RISK</text>
+                </svg>
               </div>
             </div>
 
-            <div class="project-actions">
-              <a href="https://github.com/ghady7/olist-ecommerce-churn-analysis" target="_blank" rel="noopener" class="btn btn-sm btn-outline">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-                <span>GitHub Repository &nearr;</span>
-              </a>
-              <a href="../index.html" class="btn btn-sm btn-ghost">Interactive Hub Spec &nearr;</a>
+            <div class="project-card-body">
+              <div class="project-title-row">
+                <h3 class="project-name">Olist E-Commerce Churn &amp; Revenue Analytics</h3>
+                <span class="project-impact-badge">14.2% Risk</span>
+              </div>
+
+              <p class="project-abstract">
+                End-to-end customer churn modeling and revenue optimization platform analyzing 100,000+ Brazilian e-commerce transactions. Engineered automated SQL Server staging and star-schema dimensional tables, calculated RFM (Recency, Frequency, Monetary) segmentation matrices in Python, and published multi-tab interactive Power BI executive dashboards tracking churn probability, delivery lag, and product category margin drift.
+              </p>
+
+              <div class="tech-tags">
+                <span class="tech-tag">SQL Server</span>
+                <span class="tech-tag">Python (Pandas)</span>
+                <span class="tech-tag">Star Schema</span>
+                <span class="tech-tag">Power BI</span>
+                <span class="tech-tag">DAX Modeling</span>
+              </div>
+
+              <div class="project-case-details" id="projSpec2">
+                <div class="project-spec-box">
+                  <div class="spec-row">
+                    <span class="spec-k">ARCHITECTURE</span>
+                    <span class="spec-v">Raw Relational Data &rarr; SQL Staging &rarr; Dim/Fact Tables &rarr; DAX Measures</span>
+                  </div>
+                  <div class="spec-row">
+                    <span class="spec-k">ANALYTICS SCALE</span>
+                    <span class="spec-v">100K+ Orders &bull; 9 Relational Tables &bull; RFM Segmentation Matrix</span>
+                  </div>
+                  <div class="spec-row highlight">
+                    <span class="spec-k">KEY INSIGHTS</span>
+                    <span class="spec-v">Identified top delivery lag drivers &bull; 14.2% high-value customer churn risk isolated</span>
+                  </div>
+                  <div class="spec-row">
+                    <span class="spec-k">TECH STACK</span>
+                    <span class="spec-v">SQL Server, Python (Pandas), Star Schema, Power BI, DAX Modeling</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="project-actions">
+                <a href="https://github.com/ghady7/olist-ecommerce-churn-analysis" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                  <span>GitHub Repository &nearr;</span>
+                </a>
+                <a href="../index.html" class="btn btn-sm btn-ghost">Interactive Hub Spec &nearr;</a>
+                <button type="button" class="btn btn-sm btn-ghost project-details-btn" aria-expanded="false" aria-controls="projSpec2">Case Study</button>
+              </div>
             </div>
           </article>
 
           <!-- Project 3: Hotel Revenue & Booking Analytics -->
           <article class="project-item" data-category="bi">
-            <div class="project-head">
-              <div class="project-meta-pill">HOSPITALITY REVENUE BI &middot; PREDICTIVE EDA</div>
+            <div class="project-preview">
+              <span class="project-meta-pill">HOSPITALITY REVENUE BI &middot; PREDICTIVE EDA</span>
               <span class="project-id">03</span>
-            </div>
-
-            <h3 class="project-name">Hotel Booking Revenue &amp; Cancellation Analytics</h3>
-
-            <p class="project-abstract">
-              Enterprise data analytics and revenue management pipeline evaluating 119,000+ hotel reservation records to optimize room occupancy and prevent lost booking revenue. Conducted exploratory data analysis (EDA) in SQL and Python to isolate the primary drivers of booking cancellations (lead times, deposit policies, distribution channels), and deployed interactive Power BI dashboards calculating dynamic hospitality KPIs—Average Daily Rate (ADR) and RevPAR.
-            </p>
-
-            <div class="project-spec-box">
-              <div class="spec-row">
-                <span class="spec-k">ARCHITECTURE</span>
-                <span class="spec-v">Transactional PMS Data &rarr; SQL Cleansing &rarr; Statistical EDA &rarr; Power BI KPIs</span>
-              </div>
-              <div class="spec-row">
-                <span class="spec-k">ANALYTICS SCALE</span>
-                <span class="spec-v">119K+ Reservations &bull; 32 Analytical Features &bull; City &amp; Resort Properties</span>
-              </div>
-              <div class="spec-row highlight">
-                <span class="spec-k">KEY INSIGHTS</span>
-                <span class="spec-v">Discovered 37% cancellation baseline &bull; Modeled lead-time risk thresholds for overbooking</span>
-              </div>
-              <div class="spec-row">
-                <span class="spec-k">TECH STACK</span>
-                <span class="spec-v">SQL, Python (Pandas, Seaborn), Power BI, Exploratory Data Analysis, Statistical Modeling</span>
+              <div class="project-preview-media">
+                <svg viewBox="0 0 320 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <rect width="320" height="180" fill="var(--bg-subtle)"/>
+                  <path d="M24 128L80 104L136 112L192 76L248 82L296 54" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/>
+                  <path d="M24 142L80 132L136 124L192 130L248 114L296 108" stroke="var(--danger)" stroke-width="1.8" stroke-dasharray="4 3"/>
+                  <rect x="24" y="46" width="140" height="36" rx="5" fill="var(--surface)" stroke="var(--border)"/>
+                  <text x="34" y="61" fill="var(--t-muted)" font-family="JetBrains Mono, monospace" font-size="7.5">ADR &amp; REVPAR KPI</text>
+                  <text x="34" y="75" fill="var(--t-primary)" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600">37% CANCEL BASELINE</text>
+                </svg>
               </div>
             </div>
 
-            <div class="project-actions">
-              <a href="https://github.com/ghady7/hotel-booking-analysis" target="_blank" rel="noopener" class="btn btn-sm btn-outline">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-                <span>GitHub Repository &nearr;</span>
-              </a>
-              <a href="../index.html" class="btn btn-sm btn-ghost">Interactive Hub Spec &nearr;</a>
+            <div class="project-card-body">
+              <div class="project-title-row">
+                <h3 class="project-name">Hotel Booking Revenue &amp; Cancellation Analytics</h3>
+                <span class="project-impact-badge">119K+ Records</span>
+              </div>
+
+              <p class="project-abstract">
+                Enterprise data analytics and revenue management pipeline evaluating 119,000+ hotel reservation records to optimize room occupancy and prevent lost booking revenue. Conducted exploratory data analysis (EDA) in SQL and Python to isolate the primary drivers of booking cancellations (lead times, deposit policies, distribution channels), and deployed interactive Power BI dashboards calculating dynamic hospitality KPIs—Average Daily Rate (ADR) and RevPAR.
+              </p>
+
+              <div class="tech-tags">
+                <span class="tech-tag">SQL</span>
+                <span class="tech-tag">Python (Pandas, Seaborn)</span>
+                <span class="tech-tag">Power BI</span>
+                <span class="tech-tag">EDA</span>
+                <span class="tech-tag">Statistical Modeling</span>
+              </div>
+
+              <div class="project-case-details" id="projSpec3">
+                <div class="project-spec-box">
+                  <div class="spec-row">
+                    <span class="spec-k">ARCHITECTURE</span>
+                    <span class="spec-v">Transactional PMS Data &rarr; SQL Cleansing &rarr; Statistical EDA &rarr; Power BI KPIs</span>
+                  </div>
+                  <div class="spec-row">
+                    <span class="spec-k">ANALYTICS SCALE</span>
+                    <span class="spec-v">119K+ Reservations &bull; 32 Analytical Features &bull; City &amp; Resort Properties</span>
+                  </div>
+                  <div class="spec-row highlight">
+                    <span class="spec-k">KEY INSIGHTS</span>
+                    <span class="spec-v">Discovered 37% cancellation baseline &bull; Modeled lead-time risk thresholds for overbooking</span>
+                  </div>
+                  <div class="spec-row">
+                    <span class="spec-k">TECH STACK</span>
+                    <span class="spec-v">SQL, Python (Pandas, Seaborn), Power BI, Exploratory Data Analysis, Statistical Modeling</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="project-actions">
+                <a href="https://github.com/ghady7/hotel-booking-analysis" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                  <span>GitHub Repository &nearr;</span>
+                </a>
+                <a href="../index.html" class="btn btn-sm btn-ghost">Interactive Hub Spec &nearr;</a>
+                <button type="button" class="btn btn-sm btn-ghost project-details-btn" aria-expanded="false" aria-controls="projSpec3">Case Study</button>
+              </div>
             </div>
           </article>
 
           <!-- Project 4: Lebanon Traffic & Weather Monitor -->
           <article class="project-item" data-category="predictive">
-            <div class="project-head">
-              <div class="project-meta-pill">REAL-TIME TELEMETRY &middot; DIMENSIONAL WAREHOUSING</div>
+            <div class="project-preview">
+              <span class="project-meta-pill">REAL-TIME TELEMETRY &middot; DIMENSIONAL WAREHOUSING</span>
               <span class="project-id">04</span>
-            </div>
-
-            <h3 class="project-name">Lebanon Traffic &amp; Weather Intelligence Monitor</h3>
-
-            <p class="project-abstract">
-              Automated production-style ELT data analytics pipeline collecting real-time telemetry from TomTom Traffic API and OpenWeather API across 10 vital Lebanese transit corridors. Ingests raw JSON payloads, performs schema normalization in Python, stores in a SQL Server star-schema dimensional warehouse, and visualizes live congestion indices, weather correlations, and delay patterns in Power BI alongside an ML delay prediction layer.
-            </p>
-
-            <div class="project-spec-box">
-              <div class="spec-row">
-                <span class="spec-k">ARCHITECTURE</span>
-                <span class="spec-v">API Ingestion &rarr; Python Parser &rarr; SQL Server Star-Schema &rarr; Power BI</span>
-              </div>
-              <div class="spec-row">
-                <span class="spec-k">ANALYTICS SCALE</span>
-                <span class="spec-v">10 National Corridors &bull; Automated 5-Min Periodic Extraction &bull; Star Schema</span>
-              </div>
-              <div class="spec-row highlight">
-                <span class="spec-k">KEY INSIGHTS</span>
-                <span class="spec-v">Correlated rainfall volume with peak congestion &bull; 88.4% delay forecasting accuracy</span>
-              </div>
-              <div class="spec-row">
-                <span class="spec-k">TECH STACK</span>
-                <span class="spec-v">Python, SQL Server, Star Schema, Power BI, TomTom API, Scikit-Learn</span>
+              <div class="project-preview-media">
+                <svg viewBox="0 0 320 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <rect width="320" height="180" fill="var(--bg-subtle)"/>
+                  <path d="M24 140C72 135 94 74 148 84C202 94 226 42 296 52" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"/>
+                  <path d="M24 140C72 135 94 74 148 84C202 94 226 42 296 52L296 155H24V140Z" fill="var(--accent-subtle)"/>
+                  <circle cx="94" cy="96" r="4.5" fill="var(--bg)" stroke="var(--accent)" stroke-width="2"/>
+                  <circle cx="148" cy="84" r="4.5" fill="var(--bg)" stroke="var(--accent)" stroke-width="2"/>
+                  <circle cx="236" cy="54" r="5" fill="var(--success)"/>
+                  <rect x="24" y="46" width="114" height="22" rx="4" fill="var(--surface)" stroke="var(--border)"/>
+                  <text x="32" y="60" fill="var(--t-primary)" font-family="JetBrains Mono, monospace" font-size="8.5">10 CORRIDORS LIVE</text>
+                  <rect x="190" y="118" width="106" height="24" rx="4" fill="var(--surface)" stroke="var(--border)"/>
+                  <text x="198" y="133" fill="var(--success)" font-family="JetBrains Mono, monospace" font-size="8">88.4% FORECAST</text>
+                </svg>
               </div>
             </div>
 
-            <div class="project-actions">
-              <a href="https://github.com/ghady7/lebanon-traffic-weather-monitor" target="_blank" rel="noopener" class="btn btn-sm btn-outline">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-                <span>GitHub Repository &nearr;</span>
-              </a>
-              <a href="../index.html" class="btn btn-sm btn-ghost">Interactive Hub Spec &nearr;</a>
+            <div class="project-card-body">
+              <div class="project-title-row">
+                <h3 class="project-name">Lebanon Traffic &amp; Weather Intelligence Monitor</h3>
+                <span class="project-impact-badge">88.4% Accuracy</span>
+              </div>
+
+              <p class="project-abstract">
+                Automated production-style ELT data analytics pipeline collecting real-time telemetry from TomTom Traffic API and OpenWeather API across 10 vital Lebanese transit corridors. Ingests raw JSON payloads, performs schema normalization in Python, stores in a SQL Server star-schema dimensional warehouse, and visualizes live congestion indices, weather correlations, and delay patterns in Power BI alongside an ML delay prediction layer.
+              </p>
+
+              <div class="tech-tags">
+                <span class="tech-tag">Python</span>
+                <span class="tech-tag">SQL Server</span>
+                <span class="tech-tag">Star Schema</span>
+                <span class="tech-tag">Power BI</span>
+                <span class="tech-tag">TomTom API</span>
+                <span class="tech-tag">Scikit-Learn</span>
+              </div>
+
+              <div class="project-case-details" id="projSpec4">
+                <div class="project-spec-box">
+                  <div class="spec-row">
+                    <span class="spec-k">ARCHITECTURE</span>
+                    <span class="spec-v">API Ingestion &rarr; Python Parser &rarr; SQL Server Star-Schema &rarr; Power BI</span>
+                  </div>
+                  <div class="spec-row">
+                    <span class="spec-k">ANALYTICS SCALE</span>
+                    <span class="spec-v">10 National Corridors &bull; Automated 5-Min Periodic Extraction &bull; Star Schema</span>
+                  </div>
+                  <div class="spec-row highlight">
+                    <span class="spec-k">KEY INSIGHTS</span>
+                    <span class="spec-v">Correlated rainfall volume with peak congestion &bull; 88.4% delay forecasting accuracy</span>
+                  </div>
+                  <div class="spec-row">
+                    <span class="spec-k">TECH STACK</span>
+                    <span class="spec-v">Python, SQL Server, Star Schema, Power BI, TomTom API, Scikit-Learn</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="project-actions">
+                <a href="https://github.com/ghady7/lebanon-traffic-weather-monitor" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                  <span>GitHub Repository &nearr;</span>
+                </a>
+                <a href="../index.html" class="btn btn-sm btn-ghost">Interactive Hub Spec &nearr;</a>
+                <button type="button" class="btn btn-sm btn-ghost project-details-btn" aria-expanded="false" aria-controls="projSpec4">Case Study</button>
+              </div>
             </div>
           </article>
 
           <!-- Project 5: FIFA 2020 Global Player Analytics -->
           <article class="project-item" data-category="predictive">
-            <div class="project-head">
-              <div class="project-meta-pill">MULTIVARIATE EDA &middot; SPORTS ECONOMETRICS</div>
+            <div class="project-preview">
+              <span class="project-meta-pill">MULTIVARIATE EDA &middot; SPORTS ECONOMETRICS</span>
               <span class="project-id">05</span>
-            </div>
-
-            <h3 class="project-name">FIFA 2020 Global Player Analytics &amp; Valuation ML</h3>
-
-            <p class="project-abstract">
-              Multivariate exploratory data analysis, statistical clustering, and econometric predictive modeling on 18,200+ international football players across 100+ athletic and financial attributes. Evaluated wage equity and market valuation factors using regression models, identified undervalued talent anomalies via distribution analysis, and engineered interactive Power BI scouting dashboards comparing multi-attribute player radar profiles.
-            </p>
-
-            <div class="project-spec-box">
-              <div class="spec-row">
-                <span class="spec-k">ARCHITECTURE</span>
-                <span class="spec-v">Raw Kaggle Corpus &rarr; Jupyter Data Wrangling &rarr; Predictive Models &rarr; Power BI</span>
-              </div>
-              <div class="spec-row">
-                <span class="spec-k">ANALYTICS SCALE</span>
-                <span class="spec-v">18,200+ Players &bull; 100+ Performance Features &bull; Regression &amp; Anomaly Detection</span>
-              </div>
-              <div class="spec-row highlight">
-                <span class="spec-k">KEY INSIGHTS</span>
-                <span class="spec-v">Achieved 91.2% R² in wage prediction &bull; Isolated top 5 value-per-dollar player archetypes</span>
-              </div>
-              <div class="spec-row">
-                <span class="spec-k">TECH STACK</span>
-                <span class="spec-v">Python, Jupyter, Pandas, Scikit-Learn, Power BI, Statistical Regression</span>
+              <div class="project-preview-media">
+                <svg viewBox="0 0 320 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <rect width="320" height="180" fill="var(--bg-subtle)"/>
+                  <line x1="36" y1="142" x2="284" y2="48" stroke="var(--accent)" stroke-width="1.8" stroke-dasharray="4 3"/>
+                  <circle cx="72" cy="128" r="4" fill="var(--status-purple)"/>
+                  <circle cx="104" cy="116" r="4" fill="var(--accent)"/>
+                  <circle cx="132" cy="108" r="5" fill="var(--status-purple)"/>
+                  <circle cx="176" cy="86" r="4" fill="var(--accent)"/>
+                  <circle cx="212" cy="72" r="5" fill="var(--success)"/>
+                  <circle cx="254" cy="58" r="4" fill="var(--accent)"/>
+                  <rect x="192" y="112" width="104" height="34" rx="5" fill="var(--surface)" stroke="var(--border)"/>
+                  <text x="204" y="126" fill="var(--t-muted)" font-family="JetBrains Mono, monospace" font-size="7.5">18,200+ PLAYERS</text>
+                  <text x="204" y="139" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">91.2% R²</text>
+                </svg>
               </div>
             </div>
 
-            <div class="project-actions">
-              <a href="https://github.com/ghady7/fifa-2020-analysis" target="_blank" rel="noopener" class="btn btn-sm btn-outline">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-                <span>GitHub Repository &nearr;</span>
-              </a>
-              <a href="../index.html" class="btn btn-sm btn-ghost">Interactive Hub Spec &nearr;</a>
+            <div class="project-card-body">
+              <div class="project-title-row">
+                <h3 class="project-name">FIFA 2020 Global Player Analytics &amp; Valuation ML</h3>
+                <span class="project-impact-badge">91.2% R²</span>
+              </div>
+
+              <p class="project-abstract">
+                Multivariate exploratory data analysis, statistical clustering, and econometric predictive modeling on 18,200+ international football players across 100+ athletic and financial attributes. Evaluated wage equity and market valuation factors using regression models, identified undervalued talent anomalies via distribution analysis, and engineered interactive Power BI scouting dashboards comparing multi-attribute player radar profiles.
+              </p>
+
+              <div class="tech-tags">
+                <span class="tech-tag">Python</span>
+                <span class="tech-tag">Jupyter</span>
+                <span class="tech-tag">Pandas</span>
+                <span class="tech-tag">Scikit-Learn</span>
+                <span class="tech-tag">Power BI</span>
+                <span class="tech-tag">Regression</span>
+              </div>
+
+              <div class="project-case-details" id="projSpec5">
+                <div class="project-spec-box">
+                  <div class="spec-row">
+                    <span class="spec-k">ARCHITECTURE</span>
+                    <span class="spec-v">Raw Kaggle Corpus &rarr; Jupyter Data Wrangling &rarr; Predictive Models &rarr; Power BI</span>
+                  </div>
+                  <div class="spec-row">
+                    <span class="spec-k">ANALYTICS SCALE</span>
+                    <span class="spec-v">18,200+ Players &bull; 100+ Performance Features &bull; Regression &amp; Anomaly Detection</span>
+                  </div>
+                  <div class="spec-row highlight">
+                    <span class="spec-k">KEY INSIGHTS</span>
+                    <span class="spec-v">Achieved 91.2% R² in wage prediction &bull; Isolated top 5 value-per-dollar player archetypes</span>
+                  </div>
+                  <div class="spec-row">
+                    <span class="spec-k">TECH STACK</span>
+                    <span class="spec-v">Python, Jupyter, Pandas, Scikit-Learn, Power BI, Statistical Regression</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="project-actions">
+                <a href="https://github.com/ghady7/fifa-2020-analysis" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                  <span>GitHub Repository &nearr;</span>
+                </a>
+                <a href="../index.html" class="btn btn-sm btn-ghost">Interactive Hub Spec &nearr;</a>
+                <button type="button" class="btn btn-sm btn-ghost project-details-btn" aria-expanded="false" aria-controls="projSpec5">Case Study</button>
+              </div>
             </div>
           </article>
+
+          <!-- Empty Filter State -->
+          <div class="cv-no-results" id="cvNoResults" role="status">
+            <p>No projects match the selected category and technology filter.</p>
+          </div>
 
         </div>
 
@@ -755,173 +796,383 @@ ChurnRate% =
     </section>
 
     <!-- ═══════════════════════════════════════════════════════════
-         SKILLS MATRIX: Functional Engineering Taxonomy
+         4. SCANNABLE CV & SKILLS SECTION (2-Column Desktop Layout)
+         Left: Chronological Experience & Education Timeline
+         Right: Categorized Skill Groups + Certifications
          ═══════════════════════════════════════════════════════════ -->
-    <section class="content-section section-bordered" id="skills">
+    <section class="content-section section-bordered" id="cv-skills">
       <div class="container">
-        <div class="section-lead-row">
-          <div class="section-label">04 / TECHNICAL ARSENAL</div>
-          <h2 class="section-heading">Categorized Skills &amp; Competencies.</h2>
+        <div class="section-lead-row section-split-header">
+          <div>
+            <div class="section-label">03 / TRACK RECORD &amp; CAPABILITIES</div>
+            <h2 class="section-heading">Experience, Education &amp; Technical Arsenal.</h2>
+          </div>
+
+          <div class="timeline-filter-group" role="group" aria-label="Filter chronological timeline">
+            <button type="button" class="timeline-filter-pill active" data-timeline-filter="all">All (5)</button>
+            <button type="button" class="timeline-filter-pill" data-timeline-filter="experience">Experience (4)</button>
+            <button type="button" class="timeline-filter-pill" data-timeline-filter="education">Education (1)</button>
+          </div>
         </div>
 
-        <div class="skills-taxonomy-grid">
-          
-          <!-- Column 1: Business Intelligence & Dashboards -->
-          <div class="taxonomy-col is-expanded">
-            <button class="col-header" type="button" aria-expanded="true" aria-controls="skillsList1" aria-label="Toggle Business Intelligence skills">
-              <div class="col-header-info">
-                <span class="col-num">01</span>
-                <h3 class="col-title">Business Intelligence &amp; Dashboards</h3>
+        <div class="cv-skills-grid">
+
+          <!-- LEFT COLUMN: Chronological Experience & Education Timeline -->
+          <div class="cv-timeline-col" id="experience">
+            <div class="cv-col-header">
+              <h3 class="cv-col-title">Chronological Experience &amp; Education</h3>
+              <span class="cv-col-sub">2021 &mdash; Present</span>
+            </div>
+
+            <div class="experience-dossier" id="cvTimeline">
+
+              <!-- Role 1: Le Royal Hotel -->
+              <article class="role-entry current" data-kind="experience">
+                <div class="role-timeline-meta">
+                  <span class="meta-period">Sep 2025 &mdash; Present</span>
+                  <span class="meta-tag tag-active">Current Position</span>
+                </div>
+                <div class="role-content">
+                  <div class="role-header">
+                    <h4 class="role-title">IT Support Specialist</h4>
+                    <div class="role-employer">
+                      <span class="employer-name">Le Royal Hotel</span>
+                      <span class="employer-location">&bull; Dbayeh, Lebanon</span>
+                    </div>
+                  </div>
+                  <ul class="role-deliverables">
+                    <li>Direct daily IT operations and data integrity across 5-star hospitality infrastructure, auditing transactional records across Micros POS, PMS, and inventory databases.</li>
+                    <li>Build automated SharePoint reporting dashboards tracking equipment maintenance schedules, department service SLAs, and hardware lifecycle metrics.</li>
+                    <li>Perform systematic root-cause diagnostics on database sync anomalies, optimizing SQL transaction performance and ensuring 99.9% POS operational uptime.</li>
+                    <li>Coordinate multi-departmental data workflows between food &amp; beverage, banqueting, and front desk, training staff on secure transactional procedures.</li>
+                  </ul>
+                  <div class="role-tech-tags">
+                    <span class="t-tag">POS Data Auditing</span>
+                    <span class="t-tag">Transactional Systems</span>
+                    <span class="t-tag">Database Diagnostics</span>
+                    <span class="t-tag">SharePoint Reporting</span>
+                    <span class="t-tag">System Reliability</span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Role 2: LeadersMaker Academy -->
+              <article class="role-entry" data-kind="experience">
+                <div class="role-timeline-meta">
+                  <span class="meta-period">Aug 2025 &mdash; Sep 2025</span>
+                </div>
+                <div class="role-content">
+                  <div class="role-header">
+                    <h4 class="role-title">AI Research Specialist</h4>
+                    <div class="role-employer">
+                      <span class="employer-name">LeadersMaker Academy</span>
+                      <span class="employer-location">&bull; Research &amp; Development</span>
+                    </div>
+                  </div>
+                  <ul class="role-deliverables">
+                    <li>Conducted quantitative benchmarking on NLP model evaluation datasets, evaluating output accuracy and variance across structured testing matrices.</li>
+                  </ul>
+                  <div class="role-collapsible" id="role2Collapsible">
+                    <ul class="role-deliverables role-deliverables-extra">
+                      <li>Built automated data extraction scripts converting unstructured academic texts and research papers into structured analytical datasets.</li>
+                      <li>Established statistical verification protocols to validate prompt output consistency and eliminate hallucination anomalies.</li>
+                    </ul>
+                    <div class="role-tech-tags">
+                      <span class="t-tag">Quantitative Benchmarking</span>
+                      <span class="t-tag">NLP Evaluation</span>
+                      <span class="t-tag">Dataset Curation</span>
+                      <span class="t-tag">Automated Pipelines</span>
+                      <span class="t-tag">Statistical Analysis</span>
+                    </div>
+                  </div>
+                  <button class="role-toggle-btn" id="role2ToggleBtn" type="button" aria-expanded="false" aria-controls="role2Collapsible" aria-label="Toggle full role deliverables">
+                    <span class="toggle-label">More deliverables &amp; tech</span>
+                    <svg class="toggle-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                  </button>
+                </div>
+              </article>
+
+              <!-- Role 3: Sidewalks Group -->
+              <article class="role-entry" data-kind="experience">
+                <div class="role-timeline-meta">
+                  <span class="meta-period">Oct 2022 &mdash; Jul 2025</span>
+                  <span class="meta-tag">2 yrs 10 mos</span>
+                </div>
+                <div class="role-content">
+                  <div class="role-header">
+                    <h4 class="role-title">Team Leader</h4>
+                    <div class="role-employer">
+                      <span class="employer-name">Sidewalks Group</span>
+                      <span class="employer-location">&bull; Operations Leadership</span>
+                    </div>
+                  </div>
+                  <ul class="role-deliverables">
+                    <li>Directed operations teams while establishing quantitative KPI tracking models to monitor throughput, productivity metrics, and schedule compliance.</li>
+                  </ul>
+                  <div class="role-collapsible" id="role3Collapsible">
+                    <ul class="role-deliverables role-deliverables-extra">
+                      <li>Supervised supply chain operations, inventory database auditing, and daily resource allocations across high-turnover retail cycles.</li>
+                      <li>Analyzed customer retention trends and sales velocity, formulating data-backed promotional strategies that consistently exceeded quarterly revenue targets.</li>
+                    </ul>
+                    <div class="role-tech-tags">
+                      <span class="t-tag">KPI Modeling</span>
+                      <span class="t-tag">Inventory Analytics</span>
+                      <span class="t-tag">Retention Modeling</span>
+                      <span class="t-tag">Operations Leadership</span>
+                      <span class="t-tag">Revenue Strategy</span>
+                    </div>
+                  </div>
+                  <button class="role-toggle-btn" id="role3ToggleBtn" type="button" aria-expanded="false" aria-controls="role3Collapsible" aria-label="Toggle full role deliverables">
+                    <span class="toggle-label">More deliverables &amp; tech</span>
+                    <svg class="toggle-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                  </button>
+                </div>
+              </article>
+
+              <!-- Role 4: ABC Lebanon -->
+              <article class="role-entry" data-kind="experience">
+                <div class="role-timeline-meta">
+                  <span class="meta-period">Aug 2024 &mdash; Sep 2024</span>
+                  <span class="meta-tag">Internship</span>
+                </div>
+                <div class="role-content">
+                  <div class="role-header">
+                    <h4 class="role-title">IT Specialist &mdash; Intern</h4>
+                    <div class="role-employer">
+                      <span class="employer-name">ABC Lebanon</span>
+                      <span class="employer-location">&bull; Enterprise IT Division</span>
+                    </div>
+                  </div>
+                  <ul class="role-deliverables">
+                    <li>Audited corporate retail transactional data flows between Merchandising Management System (MMS), JD Edwards (JDE) ERP, and store POS registers.</li>
+                  </ul>
+                  <div class="role-collapsible" id="role4Collapsible">
+                    <ul class="role-deliverables role-deliverables-extra">
+                      <li>Assisted senior database administrators in evaluating data warehouse query performance, index health checks, and routine automated batch execution.</li>
+                      <li>Collaborated with business intelligence specialists in validating retail data extracts and deploying Power BI executive sales reports.</li>
+                    </ul>
+                    <div class="role-tech-tags">
+                      <span class="t-tag">Enterprise ERP (JDE)</span>
+                      <span class="t-tag">MMS Retail Data</span>
+                      <span class="t-tag">Transactional Auditing</span>
+                      <span class="t-tag">Power BI Reporting</span>
+                      <span class="t-tag">SQL Warehousing</span>
+                    </div>
+                  </div>
+                  <button class="role-toggle-btn" id="role4ToggleBtn" type="button" aria-expanded="false" aria-controls="role4Collapsible" aria-label="Toggle full role deliverables">
+                    <span class="toggle-label">More deliverables &amp; tech</span>
+                    <svg class="toggle-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                  </button>
+                </div>
+              </article>
+
+              <!-- Education: Lebanese Canadian University -->
+              <article class="role-entry role-education" data-kind="education">
+                <div class="role-timeline-meta">
+                  <span class="meta-period">Dec 2021 &mdash; Dec 2024</span>
+                  <span class="meta-tag tag-edu">Academic Degree</span>
+                </div>
+                <div class="role-content">
+                  <div class="role-header">
+                    <h4 class="role-title">Bachelor of Science in Computer Science</h4>
+                    <div class="role-employer">
+                      <span class="employer-name">Lebanese Canadian University</span>
+                      <span class="employer-location">&bull; Aintoura</span>
+                    </div>
+                  </div>
+                  <div class="cred-grade-pill">
+                    <span class="grade-label">GRADUATION GPA:</span>
+                    <span class="grade-val">88 / 100</span>
+                  </div>
+                  <p class="cred-desc">
+                    Rigorous curriculum spanning advanced algorithms, relational database architectures, computer operating systems, data communications, network protocols, and software design patterns.
+                  </p>
+                </div>
+              </article>
+
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: Categorized Skill Groups + Verified Certifications -->
+          <div class="cv-skills-col">
+
+            <!-- Categorized Skills -->
+            <div class="cv-panel-block" id="skills">
+              <div class="cv-col-header">
+                <h3 class="cv-col-title">Categorized Skills &amp; Competencies</h3>
+                <span class="cv-col-sub">04 Domains</span>
               </div>
-              <svg class="col-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-            </button>
-            <div class="col-collapse-wrapper" id="skillsList1">
-              <ul class="taxonomy-list">
-                <li><strong>Power BI Desktop &amp; Service:</strong> End-to-end report design, workspace administration, scheduled gateway dataset refreshes.</li>
-                <li><strong>Advanced DAX Expressions:</strong> Dynamic time-intelligence (YoY, MoM, YTD), `CALCULATE`, `FILTER`, `DATESBETWEEN`, custom ranking.</li>
-                <li><strong>Power Query (M Language):</strong> Tabular data transformations, conditional columns, schema harmonizations, merging queries.</li>
-                <li><strong>Executive Storytelling:</strong> Interactive KPI scorecards, drill-through hierarchies, decomposition trees, mobile layouts.</li>
-                <li><strong>Tableau &amp; Data Viz:</strong> Calculated fields, dual-axis charts, parameters, cohort heatmaps, distribution plots.</li>
-              </ul>
-            </div>
-          </div>
 
-          <!-- Column 2: Advanced SQL & Data Warehousing -->
-          <div class="taxonomy-col">
-            <button class="col-header" type="button" aria-expanded="false" aria-controls="skillsList2" aria-label="Toggle SQL and warehousing skills">
-              <div class="col-header-info">
-                <span class="col-num">02</span>
-                <h3 class="col-title">Advanced SQL &amp; Warehousing</h3>
+              <div class="skills-taxonomy-grid">
+
+                <!-- Column 1: Business Intelligence & Dashboards -->
+                <div class="taxonomy-col is-expanded">
+                  <button class="col-header" type="button" aria-expanded="true" aria-controls="skillsList1" aria-label="Toggle Business Intelligence skills">
+                    <div class="col-header-info">
+                      <span class="col-num">01</span>
+                      <h4 class="col-title">Business Intelligence &amp; Dashboards</h4>
+                    </div>
+                    <svg class="col-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                  </button>
+                  <div class="skill-chip-strip">
+                    <span class="tech-tag">Power BI Desktop &amp; Service</span>
+                    <span class="tech-tag">Advanced DAX</span>
+                    <span class="tech-tag">Power Query (M)</span>
+                    <span class="tech-tag">Executive Storytelling</span>
+                    <span class="tech-tag">Tableau</span>
+                  </div>
+                  <div class="col-collapse-wrapper" id="skillsList1">
+                    <ul class="taxonomy-list">
+                      <li><strong>Power BI Desktop &amp; Service:</strong> End-to-end report design, workspace administration, scheduled gateway dataset refreshes.</li>
+                      <li><strong>Advanced DAX Expressions:</strong> Dynamic time-intelligence (YoY, MoM, YTD), `CALCULATE`, `FILTER`, `DATESBETWEEN`, custom ranking.</li>
+                      <li><strong>Power Query (M Language):</strong> Tabular data transformations, conditional columns, schema harmonizations, merging queries.</li>
+                      <li><strong>Executive Storytelling:</strong> Interactive KPI scorecards, drill-through hierarchies, decomposition trees, mobile layouts.</li>
+                      <li><strong>Tableau &amp; Data Viz:</strong> Calculated fields, dual-axis charts, parameters, cohort heatmaps, distribution plots.</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <!-- Column 2: Advanced SQL & Data Warehousing -->
+                <div class="taxonomy-col">
+                  <button class="col-header" type="button" aria-expanded="false" aria-controls="skillsList2" aria-label="Toggle SQL and warehousing skills">
+                    <div class="col-header-info">
+                      <span class="col-num">02</span>
+                      <h4 class="col-title">Advanced SQL &amp; Warehousing</h4>
+                    </div>
+                    <svg class="col-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                  </button>
+                  <div class="skill-chip-strip">
+                    <span class="tech-tag">Microsoft SQL Server</span>
+                    <span class="tech-tag">Window Functions &amp; CTEs</span>
+                    <span class="tech-tag">Dimensional Modeling</span>
+                    <span class="tech-tag">Indexing &amp; Tuning</span>
+                    <span class="tech-tag">PostgreSQL / MySQL / SQLite</span>
+                  </div>
+                  <div class="col-collapse-wrapper" id="skillsList2">
+                    <ul class="taxonomy-list">
+                      <li><strong>Microsoft SQL Server:</strong> Staging architecture, stored procedures, T-SQL programming, database constraints, automated batch jobs.</li>
+                      <li><strong>Analytical SQL:</strong> Window functions (`ROW_NUMBER`, `RANK`, `LEAD`, `LAG`), CTEs, multi-table joins, subquery aggregations.</li>
+                      <li><strong>Dimensional Modeling:</strong> Kimball star-schema &amp; snowflake design, fact table granularity, surrogate keys, dimension tables.</li>
+                      <li><strong>Performance Optimization:</strong> Clustered &amp; non-clustered indexing, query execution plan analysis, index defragmentation.</li>
+                      <li><strong>Multi-RDBMS Systems:</strong> PostgreSQL, MySQL, SQLite, transactional integrity (ACID), schema migration auditing.</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <!-- Column 3: Python Analytics & Statistical EDA -->
+                <div class="taxonomy-col">
+                  <button class="col-header" type="button" aria-expanded="false" aria-controls="skillsList3" aria-label="Toggle Python and EDA skills">
+                    <div class="col-header-info">
+                      <span class="col-num">03</span>
+                      <h4 class="col-title">Python Analytics &amp; EDA</h4>
+                    </div>
+                    <svg class="col-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                  </button>
+                  <div class="skill-chip-strip">
+                    <span class="tech-tag">Pandas &amp; NumPy</span>
+                    <span class="tech-tag">Exploratory Data Analysis</span>
+                    <span class="tech-tag">Matplotlib / Seaborn / Plotly</span>
+                    <span class="tech-tag">Scikit-Learn</span>
+                    <span class="tech-tag">RFM &amp; Cohort Clustering</span>
+                  </div>
+                  <div class="col-collapse-wrapper" id="skillsList3">
+                    <ul class="taxonomy-list">
+                      <li><strong>Pandas &amp; NumPy:</strong> High-performance tabular manipulation, vectorization, missing value imputation, multi-index slicing.</li>
+                      <li><strong>Exploratory Data Analysis:</strong> Distribution analysis, correlation matrices, outlier detection (IQR / Z-score), hypothesis testing.</li>
+                      <li><strong>Data Visualization:</strong> Matplotlib, Seaborn, interactive Plotly charting, custom statistical plots, theme design.</li>
+                      <li><strong>Predictive Modeling:</strong> Scikit-Learn pipelines, linear/logistic regression, decision trees, random forests, customer churn modeling.</li>
+                      <li><strong>Customer Analytics:</strong> RFM (Recency, Frequency, Monetary) clustering, k-means, cohort retention tracking.</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <!-- Column 4: ETL, Systems & Operational Telemetry -->
+                <div class="taxonomy-col">
+                  <button class="col-header" type="button" aria-expanded="false" aria-controls="skillsList4" aria-label="Toggle ETL and telemetry skills">
+                    <div class="col-header-info">
+                      <span class="col-num">04</span>
+                      <h4 class="col-title">ETL, Systems &amp; Telemetry</h4>
+                    </div>
+                    <svg class="col-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                  </button>
+                  <div class="skill-chip-strip">
+                    <span class="tech-tag">Automated ELT/ETL</span>
+                    <span class="tech-tag">Micros POS &amp; PMS</span>
+                    <span class="tech-tag">SharePoint</span>
+                    <span class="tech-tag">Git / Render / VS Code</span>
+                    <span class="tech-tag">Root-Cause Diagnostics</span>
+                  </div>
+                  <div class="col-collapse-wrapper" id="skillsList4">
+                    <ul class="taxonomy-list">
+                      <li><strong>Automated ELT/ETL:</strong> Scheduled data ingestion scripts, JSON/CSV parsing, REST API consumption (TomTom, OpenWeather).</li>
+                      <li><strong>Enterprise Hospitality IT:</strong> Micros POS environments, PMS databases, hotel inventory auditing, high-uptime system reliability.</li>
+                      <li><strong>SharePoint &amp; Document Data:</strong> Structured list architectures, permission modeling, automated workflows, enterprise auditing.</li>
+                      <li><strong>Engineering &amp; Cloud Tools:</strong> Git version control, GitHub repositories, cloud app hosting (Render), Jupyter Notebooks, VS Code.</li>
+                      <li><strong>Analytical Problem Solving:</strong> Translating business ambiguity into quantitative models, root-cause diagnostics, executive presentation.</li>
+                    </ul>
+                  </div>
+                </div>
+
               </div>
-              <svg class="col-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-            </button>
-            <div class="col-collapse-wrapper" id="skillsList2">
-              <ul class="taxonomy-list">
-                <li><strong>Microsoft SQL Server:</strong> Staging architecture, stored procedures, T-SQL programming, database constraints, automated batch jobs.</li>
-                <li><strong>Analytical SQL:</strong> Window functions (`ROW_NUMBER`, `RANK`, `LEAD`, `LAG`), CTEs, multi-table joins, subquery aggregations.</li>
-                <li><strong>Dimensional Modeling:</strong> Kimball star-schema &amp; snowflake design, fact table granularity, surrogate keys, dimension tables.</li>
-                <li><strong>Performance Optimization:</strong> Clustered &amp; non-clustered indexing, query execution plan analysis, index defragmentation.</li>
-                <li><strong>Multi-RDBMS Systems:</strong> PostgreSQL, MySQL, SQLite, transactional integrity (ACID), schema migration auditing.</li>
-              </ul>
             </div>
-          </div>
 
-          <!-- Column 3: Python Analytics & Statistical EDA -->
-          <div class="taxonomy-col">
-            <button class="col-header" type="button" aria-expanded="false" aria-controls="skillsList3" aria-label="Toggle Python and EDA skills">
-              <div class="col-header-info">
-                <span class="col-num">03</span>
-                <h3 class="col-title">Python Analytics &amp; EDA</h3>
+            <!-- Verified Certifications -->
+            <div class="cv-panel-block" id="education">
+              <div class="cv-col-header">
+                <h3 class="cv-col-title">Verified Certifications</h3>
+                <span class="cv-col-sub">03 Credentials</span>
               </div>
-              <svg class="col-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-            </button>
-            <div class="col-collapse-wrapper" id="skillsList3">
-              <ul class="taxonomy-list">
-                <li><strong>Pandas &amp; NumPy:</strong> High-performance tabular manipulation, vectorization, missing value imputation, multi-index slicing.</li>
-                <li><strong>Exploratory Data Analysis:</strong> Distribution analysis, correlation matrices, outlier detection (IQR / Z-score), hypothesis testing.</li>
-                <li><strong>Data Visualization:</strong> Matplotlib, Seaborn, interactive Plotly charting, custom statistical plots, theme design.</li>
-                <li><strong>Predictive Modeling:</strong> Scikit-Learn pipelines, linear/logistic regression, decision trees, random forests, customer churn modeling.</li>
-                <li><strong>Customer Analytics:</strong> RFM (Recency, Frequency, Monetary) clustering, k-means, cohort retention tracking.</li>
-              </ul>
-            </div>
-          </div>
 
-          <!-- Column 4: ETL, Systems & Operational Telemetry -->
-          <div class="taxonomy-col">
-            <button class="col-header" type="button" aria-expanded="false" aria-controls="skillsList4" aria-label="Toggle ETL and telemetry skills">
-              <div class="col-header-info">
-                <span class="col-num">04</span>
-                <h3 class="col-title">ETL, Systems &amp; Telemetry</h3>
+              <div class="credentials-grid">
+
+                <!-- Google Data Analytics -->
+                <div class="credential-card">
+                  <div class="cred-header">
+                    <span class="cred-type">PROFESSIONAL CERTIFICATE</span>
+                    <span class="cred-date">Issued via Coursera</span>
+                  </div>
+                  <div class="cred-institution">Google</div>
+                  <h4 class="cred-name">Google Data Analytics Professional Certificate</h4>
+                  <ul class="cred-points">
+                    <li>Mastered complete analytical lifecycle: Ask, Prepare, Process, Analyze, Share, and Act.</li>
+                    <li>Complex relational queries, data cleansing frameworks, and spreadsheet modeling.</li>
+                    <li>Executive dashboard design and data storytelling with Tableau &amp; Power BI.</li>
+                  </ul>
+                </div>
+
+                <!-- Python for Everybody -->
+                <div class="credential-card">
+                  <div class="cred-header">
+                    <span class="cred-type">SPECIALIZATION CERTIFICATE</span>
+                    <span class="cred-date">Issued via Coursera</span>
+                  </div>
+                  <div class="cred-institution">University of Michigan</div>
+                  <h4 class="cred-name">Python for Everybody Specialization</h4>
+                  <ul class="cred-points">
+                    <li>Core and algorithmic Python: data structures, object-oriented design, error handling.</li>
+                    <li>Web scraping, consuming RESTful APIs, XML/JSON parsing, and network sockets.</li>
+                    <li>Relational SQLite &amp; SQL multi-table database architecture and visualization.</li>
+                  </ul>
+                </div>
+
+                <!-- Full Stack -->
+                <div class="credential-card">
+                  <div class="cred-header">
+                    <span class="cred-type">PROFESSIONAL PROGRAM</span>
+                    <span class="cred-date">Youbee.ai</span>
+                  </div>
+                  <div class="cred-institution">Youbee.ai Academy</div>
+                  <h4 class="cred-name">Full-Stack Web Development Program</h4>
+                  <ul class="cred-points">
+                    <li>Responsive frontend engineering with semantic HTML5, modern CSS3, and JavaScript.</li>
+                    <li>Server-side MVC architecture, database migrations, and authentication in PHP/Laravel.</li>
+                    <li>Web application security, input sanitization, and RESTful routing standards.</li>
+                  </ul>
+                </div>
+
               </div>
-              <svg class="col-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-            </button>
-            <div class="col-collapse-wrapper" id="skillsList4">
-              <ul class="taxonomy-list">
-                <li><strong>Automated ELT/ETL:</strong> Scheduled data ingestion scripts, JSON/CSV parsing, REST API consumption (TomTom, OpenWeather).</li>
-                <li><strong>Enterprise Hospitality IT:</strong> Micros POS environments, PMS databases, hotel inventory auditing, high-uptime system reliability.</li>
-                <li><strong>SharePoint &amp; Document Data:</strong> Structured list architectures, permission modeling, automated workflows, enterprise auditing.</li>
-                <li><strong>Engineering &amp; Cloud Tools:</strong> Git version control, GitHub repositories, cloud app hosting (Render), Jupyter Notebooks, VS Code.</li>
-                <li><strong>Analytical Problem Solving:</strong> Translating business ambiguity into quantitative models, root-cause diagnostics, executive presentation.</li>
-              </ul>
             </div>
-          </div>
 
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══════════════════════════════════════════════════════════
-         EDUCATION & CREDENTIALS: Verified Credentials
-         ═══════════════════════════════════════════════════════════ -->
-    <section class="content-section" id="education">
-      <div class="container">
-        <div class="section-lead-row">
-          <div class="section-label">05 / VERIFIED CREDENTIALS</div>
-          <h2 class="section-heading">Academic Degree &amp; Certifications.</h2>
-        </div>
-
-        <div class="credentials-grid">
-
-          <!-- Degree -->
-          <div class="credential-card degree-card">
-            <div class="cred-header">
-              <span class="cred-type">ACADEMIC DEGREE</span>
-              <span class="cred-date">Dec 2021 &mdash; Dec 2024</span>
-            </div>
-            <div class="cred-institution">Lebanese Canadian University &bull; Aintoura</div>
-            <h3 class="cred-name">Bachelor of Science in Computer Science</h3>
-            <div class="cred-grade-pill">
-              <span class="grade-label">GRADUATION GPA:</span>
-              <span class="grade-val">88 / 100</span>
-            </div>
-            <p class="cred-desc">
-              Rigorous curriculum spanning advanced algorithms, relational database architectures, computer operating systems, data communications, network protocols, and software design patterns.
-            </p>
-          </div>
-
-          <!-- Google Data Analytics -->
-          <div class="credential-card">
-            <div class="cred-header">
-              <span class="cred-type">PROFESSIONAL CERTIFICATE</span>
-              <span class="cred-date">Issued via Coursera</span>
-            </div>
-            <div class="cred-institution">Google</div>
-            <h3 class="cred-name">Google Data Analytics Professional Certificate</h3>
-            <ul class="cred-points">
-              <li>Mastered complete analytical lifecycle: Ask, Prepare, Process, Analyze, Share, and Act.</li>
-              <li>Complex relational queries, data cleansing frameworks, and spreadsheet modeling.</li>
-              <li>Executive dashboard design and data storytelling with Tableau &amp; Power BI.</li>
-            </ul>
-          </div>
-
-          <!-- Python for Everybody -->
-          <div class="credential-card">
-            <div class="cred-header">
-              <span class="cred-type">SPECIALIZATION CERTIFICATE</span>
-              <span class="cred-date">Issued via Coursera</span>
-            </div>
-            <div class="cred-institution">University of Michigan</div>
-            <h3 class="cred-name">Python for Everybody Specialization</h3>
-            <ul class="cred-points">
-              <li>Core and algorithmic Python: data structures, object-oriented design, error handling.</li>
-              <li>Web scraping, consuming RESTful APIs, XML/JSON parsing, and network sockets.</li>
-              <li>Relational SQLite &amp; SQL multi-table database architecture and visualization.</li>
-            </ul>
-          </div>
-
-          <!-- Full Stack -->
-          <div class="credential-card">
-            <div class="cred-header">
-              <span class="cred-type">PROFESSIONAL PROGRAM</span>
-              <span class="cred-date">Youbee.ai</span>
-            </div>
-            <div class="cred-institution">Youbee.ai Academy</div>
-            <h3 class="cred-name">Full-Stack Web Development Program</h3>
-            <ul class="cred-points">
-              <li>Responsive frontend engineering with semantic HTML5, modern CSS3, and JavaScript.</li>
-              <li>Server-side MVC architecture, database migrations, and authentication in PHP/Laravel.</li>
-              <li>Web application security, input sanitization, and RESTful routing standards.</li>
-            </ul>
           </div>
 
         </div>
@@ -934,12 +1185,12 @@ ChurnRate% =
     <section class="content-section section-bordered" id="contact">
       <div class="container">
         <div class="section-lead-row">
-          <div class="section-label">06 / GET IN TOUCH</div>
+          <div class="section-label">04 / GET IN TOUCH</div>
           <h2 class="section-heading">Initiate a Conversation.</h2>
         </div>
 
         <div class="contact-dossier">
-          
+
           <!-- Contact Coordinates -->
           <div class="contact-info-col">
             <p class="contact-lead">
@@ -947,7 +1198,7 @@ ChurnRate% =
             </p>
 
             <div class="direct-channels">
-              
+
               <div class="channel-item">
                 <span class="channel-label">DIRECT EMAIL</span>
                 <div class="channel-action-row">
@@ -971,8 +1222,8 @@ ChurnRate% =
               <div class="channel-item">
                 <span class="channel-label">PUBLIC PROFILES</span>
                 <div class="channel-links">
-                  <a href="https://www.linkedin.com/in/ghady-tayeh-a0711a339" target="_blank" rel="noopener" class="profile-link">LinkedIn &nearr;</a>
-                  <a href="https://github.com/ghady7" target="_blank" rel="noopener" class="profile-link">GitHub &nearr;</a>
+                  <a href="https://www.linkedin.com/in/ghady-tayeh-a0711a339" target="_blank" rel="noopener noreferrer" class="profile-link">LinkedIn &nearr;</a>
+                  <a href="https://github.com/ghady7" target="_blank" rel="noopener noreferrer" class="profile-link">GitHub &nearr;</a>
                   <a href="../index.html" class="profile-link">Dashboard Hub &nearr;</a>
                 </div>
               </div>
@@ -983,7 +1234,7 @@ ChurnRate% =
           <!-- Contact Form -->
           <div class="contact-form-col">
             <form class="clean-form" id="contactForm" novalidate>
-              
+
               <div class="form-row-2">
                 <div class="field-group">
                   <label for="name" class="field-label">YOUR FULL NAME <span class="req">*</span></label>
@@ -1010,11 +1261,11 @@ ChurnRate% =
 
               <button type="submit" class="btn btn-primary btn-submit" id="submitBtn">
                 <span class="btn-text">Send Verified Message</span>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
               </button>
 
               <div class="form-feedback-banner success" id="formSuccess" role="alert">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
                 <span>Message received. I will review and respond directly to your provided email address.</span>
               </div>
             </form>
@@ -1045,20 +1296,46 @@ ChurnRate% =
     </div>
   </footer>
 
+  <!-- Native Project Case-Study Modal -->
+  <dialog class="project-dialog" id="projectModal" aria-labelledby="modalTitle" aria-describedby="modalDesc">
+    <div class="dialog-surface">
+      <div class="dialog-header">
+        <div class="dialog-badges">
+          <span class="dialog-meta-pill" id="modalCategory"></span>
+          <span class="project-impact-badge" id="modalImpact"></span>
+        </div>
+        <button type="button" class="dialog-close-btn" id="modalCloseBtn" aria-label="Close project case study">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="dialog-preview" id="modalPreview" aria-hidden="true"></div>
+      <div class="dialog-body">
+        <h2 class="dialog-title" id="modalTitle"></h2>
+        <p class="dialog-desc" id="modalDesc"></p>
+        <div id="modalSpecsWrap"></div>
+        <div>
+          <div class="dialog-section-label">TOOLS &amp; STACK</div>
+          <div class="tech-tags" id="modalTechTags"></div>
+        </div>
+      </div>
+      <div class="dialog-footer" id="modalActions"></div>
+    </div>
+  </dialog>
+
   <!-- Mobile Floating Quick-Navigation Dock (Thumb-friendly navigation on phones) -->
-  <nav class="mobile-bottom-dock" id="mobileBottomDock" aria-label="Quick mobile section navigation">
+  <nav class="mobile-bottom-dock" id="mobileBottomDock" aria-label="Mobile quick section">
     <div class="dock-inner">
       <a href="#about" class="dock-item" data-section="about" aria-label="Navigate to About Profile">
         <svg class="dock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
         <span class="dock-label">About</span>
       </a>
-      <a href="#experience" class="dock-item" data-section="experience" aria-label="Navigate to Experience">
-        <svg class="dock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
-        <span class="dock-label">Exp</span>
-      </a>
       <a href="#projects" class="dock-item" data-section="projects" aria-label="Navigate to Featured Projects">
         <svg class="dock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
         <span class="dock-label">Projects</span>
+      </a>
+      <a href="#experience" class="dock-item" data-section="experience" aria-label="Navigate to Experience">
+        <svg class="dock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+        <span class="dock-label">Exp</span>
       </a>
       <a href="#skills" class="dock-item" data-section="skills" aria-label="Navigate to Skills Arsenal">
         <svg class="dock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>

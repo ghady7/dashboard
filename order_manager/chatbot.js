@@ -532,7 +532,7 @@
               return `
                 <div style="font-size:0.73rem;color:#ededed;margin-top:2px;display:flex;justify-content:space-between;align-items:center;">
                   <span>${escapeHtml(o.customerName)} (${escapeHtml(o.itemNumber)})</span>
-                  ${pClean ? `<a href="https://wa.me/961${pClean}?text=Hello%20${encodeURIComponent(o.customerName)}%2C%20your%20Nike%20order%20is%20ready%20at%20Main%20Branch%21" target="_blank" class="nike-chat-action-btn-sm">WhatsApp</a>` : ""}
+                  ${pClean ? `<a href="https://wa.me/961${pClean}?text=Hello%20${encodeURIComponent(o.customerName)}%2C%20your%20Nike%20order%20is%20ready%20at%20Main%20Branch%21" target="_blank" rel="noopener noreferrer" class="nike-chat-action-btn-sm">WhatsApp</a>` : ""}
                 </div>
               `;
             }).join("")}
@@ -612,7 +612,7 @@
             </div>
             <div style="margin-top:5px;display:flex;justify-content:space-between;align-items:center;">
               <span style="font-family:monospace;font-size:0.75rem;color:#ff5500;">${escapeHtml(o.phoneNumber)}</span>
-              ${phoneClean ? `<a href="https://wa.me/961${phoneClean}?text=${waMsg}" target="_blank" class="nike-chat-action-btn-sm">WhatsApp ↗</a>` : ""}
+              ${phoneClean ? `<a href="https://wa.me/961${phoneClean}?text=${waMsg}" target="_blank" rel="noopener noreferrer" class="nike-chat-action-btn-sm">WhatsApp ↗</a>` : ""}
             </div>
           </div>
         `;
@@ -907,7 +907,7 @@
             </div>
             <div style="margin-top:5px;display:flex;justify-content:space-between;align-items:center;">
               <span style="font-family:monospace;font-size:0.75rem;color:#ff5500;">${escapeHtml(latestO.phoneNumber)}</span>
-              ${phoneClean ? `<a href="https://wa.me/961${phoneClean}?text=${waMsg}" target="_blank" class="nike-chat-action-btn-sm">WhatsApp ↗</a>` : ""}
+              ${phoneClean ? `<a href="https://wa.me/961${phoneClean}?text=${waMsg}" target="_blank" rel="noopener noreferrer" class="nike-chat-action-btn-sm">WhatsApp ↗</a>` : ""}
             </div>
           </div>
           <div style="font-size:0.73rem;color:#8a8a95;margin-top:4px;">

@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Big+Shoulders:opsz,wght@10..72,700..900&family=Poppins:wght@300;400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="add_order.css" />
@@ -1527,7 +1527,7 @@
           return;
         }
         const fullCode = cCode ? `${pCode}-${cCode}` : pCode;
-        window.open(`https://www.nike.com/w?q=${encodeURIComponent(fullCode)}`, "_blank");
+        window.open(`https://www.nike.com/w?q=${encodeURIComponent(fullCode)}`, "_blank", "noopener,noreferrer");
       }
 
       function closeConfirmationModal() {
@@ -1607,7 +1607,7 @@
           if (cleanPhone) {
             const msg = `Dear ${data.customerName},\n\nThank you for choosing Nike Lebanon! 👋\n\nYour special customer request for ${data.itemNumber} - ${data.description} (Color Code: ${data.colorCode}, Size: ${data.size}) has been registered at our ${data.branch} branch on ${data.orderDate}.\n\nWe are processing your order with our distribution team and will notify you the moment it arrives at the store for pickup.\n\nExplore more at: https://sidewalks.net\n\nBest regards,\nNike Lebanon Team`;
             const waUrl = `https://api.whatsapp.com/send?phone=${cleanPhone}&text=${encodeURIComponent(msg)}`;
-            window.open(waUrl, "_blank");
+            window.open(waUrl, "_blank", "noopener,noreferrer");
           }
         }
 
