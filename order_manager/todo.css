@@ -4,45 +4,34 @@
    ========================================================================== */
 
 :root {
-  color-scheme: dark;
-  /* Liquid Glass Nike Athletic Palette */
-  --bg-main: #07080d;
-  --bg-surface: rgba(16, 18, 28, 0.38);
-  --bg-card: rgba(255, 255, 255, 0.08);
-  --bg-card-hover: rgba(255, 255, 255, 0.14);
-  --bg-input: rgba(7, 8, 14, 0.42);
-  --lg-surface: linear-gradient(145deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.03) 40%, rgba(16, 18, 28, 0.42) 100%);
-  --lg-surface-hover: linear-gradient(145deg, rgba(255, 255, 255, 0.19) 0%, rgba(255, 255, 255, 0.05) 45%, rgba(22, 26, 40, 0.48) 100%);
-  --lg-blur: blur(22px) saturate(195%) brightness(1.08);
-  --lg-prominent: linear-gradient(135deg, rgba(255, 85, 0, 0.88) 0%, rgba(255, 118, 42, 0.74) 100%);
-  --lg-prominent-hover: linear-gradient(135deg, rgba(255, 96, 16, 0.96) 0%, rgba(255, 134, 62, 0.86) 100%);
-  --border-subtle: rgba(255, 255, 255, 0.19);
-  --border-top: rgba(255, 255, 255, 0.40);
-  --border-left: rgba(255, 255, 255, 0.26);
-  --border-strong: rgba(255, 255, 255, 0.34);
+  /* Color Palette - Dark Mode (Identical to Dashboard) */
+  --bg-main: #0c0c0d;
+  --bg-surface: #141416;
+  --bg-card: #1c1c1f;
+  --bg-card-hover: #242428;
+  --bg-input: #1f1f23;
+  --border-subtle: #2a2a2e;
+  --border-strong: #3b3b42;
 
   --text-primary: #ffffff;
-  --text-secondary: #e2e8f0;
-  --text-muted: #cbd5e1;
+  --text-secondary: #9e9ea7;
+  --text-muted: #6b6b75;
 
   /* Nike Accent Colors */
   --nike-orange: #ff5500;
   --nike-orange-hover: #e04b00;
-  --nike-orange-glow: rgba(255, 85, 0, 0.34);
+  --nike-orange-glow: rgba(255, 85, 0, 0.25);
 
-  --color-success: #34d399;
-  --color-danger: #f87171;
+  --color-success: #10b981;
+  --color-danger: #ef4444;
 
-  --radius-sm: 10px;
-  --radius-md: 16px;
-  --radius-lg: 22px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
   --radius-pill: 9999px;
-  --shadow-glass: inset 0 1px 0 rgba(255, 255, 255, 0.40), inset 1px 0 0 rgba(255, 255, 255, 0.16), 0 16px 38px -8px rgba(0, 0, 0, 0.56);
-  --shadow-glass-hover: inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 1px 0 0 rgba(255, 255, 255, 0.22), 0 22px 44px -10px rgba(0, 0, 0, 0.66);
-  --shadow-sm: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 8px 20px rgba(0, 0, 0, 0.32);
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.3);
 
-  --ease-liquid: cubic-bezier(0.22, 1, 0.36, 1);
-  --transition-fast: 200ms var(--ease-liquid);
+  --transition-fast: 0.15s ease;
 }
 
 /* Stable Scrollbar to permanently eliminate horizontal layout jumping */
@@ -58,44 +47,12 @@ html {
 }
 
 body {
-  position: relative;
-  z-index: 0;
   background-color: var(--bg-main);
   color: var(--text-primary);
   font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   line-height: 1.5;
   min-height: 100vh;
   padding: 1.5rem 2rem;
-  overflow-x: hidden;
-}
-
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
-    radial-gradient(circle at 24px 24px, rgba(255, 85, 0, 0.34) 1.3px, transparent 1.3px);
-  background-size: 48px 48px, 48px 48px, 96px 96px;
-  mask-image: radial-gradient(ellipse 96% 96% at 50% 45%, #000 58%, rgba(0, 0, 0, 0.32) 100%);
-  -webkit-mask-image: radial-gradient(ellipse 96% 96% at 50% 45%, #000 58%, rgba(0, 0, 0, 0.32) 100%);
-  pointer-events: none;
-  z-index: -1;
-}
-
-body::after {
-  content: "";
-  position: fixed;
-  inset: -12%;
-  background:
-    radial-gradient(ellipse 46% 38% at 16% 18%, rgba(255, 85, 0, 0.30) 0%, transparent 65%),
-    radial-gradient(ellipse 44% 40% at 84% 18%, rgba(59, 130, 246, 0.30) 0%, transparent 65%),
-    radial-gradient(ellipse 42% 38% at 22% 62%, rgba(139, 92, 246, 0.24) 0%, transparent 66%),
-    radial-gradient(ellipse 48% 42% at 82% 76%, rgba(255, 115, 29, 0.24) 0%, transparent 66%);
-  filter: blur(44px);
-  pointer-events: none;
-  z-index: -1;
 }
 
 /* ==========================================================================
@@ -106,14 +63,10 @@ body::after {
   justify-content: space-between;
   align-items: center;
   padding: 1.25rem 1.5rem;
-  background: var(--lg-surface);
-  backdrop-filter: var(--lg-blur);
-  -webkit-backdrop-filter: var(--lg-blur);
+  background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  border-top-color: var(--border-top);
-  border-left-color: var(--border-left);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-glass);
+  box-shadow: var(--shadow-sm);
   margin-bottom: 1.5rem;
   gap: 1.25rem;
 }
@@ -192,16 +145,15 @@ body::after {
 }
 
 .btn-nike {
-  background: var(--lg-prominent);
+  background-color: var(--nike-orange);
   color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.34);
-  border-top-color: rgba(255, 255, 255, 0.54);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.48), 0 6px 18px var(--nike-orange-glow);
+  border-color: var(--nike-orange);
+  box-shadow: 0 4px 10px var(--nike-orange-glow);
 }
 
 .btn-nike:hover {
-  background: var(--lg-prominent-hover);
-  border-color: rgba(255, 255, 255, 0.48);
+  background-color: var(--nike-orange-hover);
+  border-color: var(--nike-orange-hover);
 }
 
 .btn-secondary {
@@ -241,12 +193,8 @@ body::after {
    SUBTLE OPERATIONS SYNC BAR
    ========================================================================== */
 .sync-detector-banner {
-  background: var(--lg-surface);
-  backdrop-filter: var(--lg-blur);
-  -webkit-backdrop-filter: var(--lg-blur);
+  background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  border-top-color: var(--border-top);
-  border-left-color: var(--border-left);
   border-radius: var(--radius-lg);
   padding: 1rem 1.5rem;
   margin-bottom: 1.5rem;
@@ -255,7 +203,7 @@ body::after {
   align-items: center;
   flex-wrap: wrap;
   gap: 1rem;
-  box-shadow: var(--shadow-glass);
+  box-shadow: var(--shadow-sm);
 }
 
 .sync-detector-left {
@@ -329,15 +277,11 @@ body::after {
   flex-wrap: wrap;
   gap: 1rem;
   margin-bottom: 1.5rem;
-  background: var(--lg-surface);
-  backdrop-filter: var(--lg-blur);
-  -webkit-backdrop-filter: var(--lg-blur);
+  background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  border-top-color: var(--border-top);
-  border-left-color: var(--border-left);
   border-radius: var(--radius-lg);
   padding: 0.75rem 1.25rem;
-  box-shadow: var(--shadow-glass);
+  box-shadow: var(--shadow-sm);
 }
 
 .view-segmented-control {
@@ -414,35 +358,28 @@ body::after {
    ========================================================================== */
 .tasks-cards-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
   gap: 1.25rem;
   margin-bottom: 2rem;
 }
 
 .task-card {
-  background: var(--lg-surface);
-  backdrop-filter: var(--lg-blur);
-  -webkit-backdrop-filter: var(--lg-blur);
+  background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  border-top-color: var(--border-top);
-  border-left-color: var(--border-left);
   border-radius: var(--radius-lg);
   padding: 1.25rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  box-shadow: var(--shadow-glass);
-  transition: border-color var(--transition-fast), background var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
   min-height: 220px;
   box-sizing: border-box;
 }
 
 .task-card:hover {
   border-color: var(--border-strong);
-  border-top-color: rgba(255, 255, 255, 0.54);
-  background: var(--lg-surface-hover);
-  box-shadow: var(--shadow-glass-hover);
-  transform: translateY(-3px);
+  background-color: #17171a;
 }
 
 .task-card.is-done {
@@ -725,15 +662,12 @@ body::after {
 }
 
 .modal-card {
-  background: var(--lg-surface);
-  backdrop-filter: var(--lg-blur);
-  -webkit-backdrop-filter: var(--lg-blur);
-  border: 1px solid var(--border-strong);
-  border-top-color: var(--border-top);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   width: 100%;
   max-width: 540px;
-  box-shadow: var(--shadow-glass-hover);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
   overflow: hidden;
 }
 
@@ -941,14 +875,6 @@ body::after {
   .app-header {
     flex-direction: column;
     align-items: flex-start;
-  }
-  .header-controls {
-    width: 100%;
-    flex-wrap: wrap;
-  }
-  .search-input-pill {
-    min-width: 0;
-    width: 100%;
   }
   .form-grid-2 {
     grid-template-columns: 1fr;
