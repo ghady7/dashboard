@@ -1,61 +1,63 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap");
 
 /* ==========================================================================
-   DESIGN SYSTEM TOKENS — High-Contrast Dark Slate
-   Single source of truth for palette, typography, spacing, radii & elevation
+   DESIGN SYSTEM TOKENS — Refined High-Contrast Slate
+   Single source of truth for dark & light palettes, typography, spacing,
+   radii & elevation across the Dashboard and CV apps.
    ========================================================================== */
 :root {
   color-scheme: dark;
 
-  /* 1. Color Palette */
-  --bg-canvas:          #0B0F17;
-  --bg-surface:         #111827;
-  --bg-surface-subtle:  #0E1420;
-  --bg-surface-raised:  #172033;
-  --bg-surface-hover:   #1E293B;
-  --bg-input:           #0D131E;
-  --bg-overlay:         rgba(11, 15, 23, 0.84);
+  /* 1. Layered Slate Surfaces (stronger step separation: canvas -> surface -> raised) */
+  --bg-canvas:          #090D16;
+  --bg-surface-subtle:  #0D1320;
+  --bg-surface:         #121A2B;
+  --bg-surface-raised:  #1A2438;
+  --bg-surface-hover:   #22304A;
+  --bg-input:           #0D1320;
+  --bg-overlay:         rgba(9, 13, 22, 0.86);
 
-  /* Hairline Borders */
-  --border-subtle:      rgba(255, 255, 255, 0.08);
-  --border-strong:      rgba(255, 255, 255, 0.16);
+  /* Hairline & Interactive Control Borders (>= 3:1 UI boundary contrast) */
+  --border-subtle:      rgba(148, 163, 184, 0.14);
+  --border-strong:      rgba(148, 163, 184, 0.26);
+  --border-control:     #5B6B82;
   --border-hairline:    1px solid var(--border-subtle);
   --border-focus:       #38BDF8;
 
-  /* Typography Colors */
-  --text-primary:       #F3F4F6;
-  --text-secondary:     #9CA3AF;
-  --text-muted:         #8B95A5;
-  --text-on-accent:     #0B0F17;
+  /* Typography Colors (3-tier hierarchy, all >= 4.69:1 across surfaces) */
+  --text-primary:       #F8FAFC;
+  --text-secondary:     #A5B4C7;
+  --text-muted:         #8D9BB0;
+  --text-on-accent:     #090D16;
 
   /* Restrained Single Accent (Sky 400) */
   --accent:             #38BDF8;
   --accent-hover:       #7DD3FC;
-  --accent-subtle:      rgba(56, 189, 248, 0.10);
-  --accent-muted:       rgba(56, 189, 248, 0.18);
-  --accent-border:      rgba(56, 189, 248, 0.32);
+  --accent-subtle:      rgba(56, 189, 248, 0.12);
+  --accent-muted:       rgba(56, 189, 248, 0.20);
+  --accent-border:      rgba(56, 189, 248, 0.36);
   --focus-ring:         0 0 0 3px rgba(56, 189, 248, 0.25);
 
   /* Functional Semantic Status Colors */
   --status-success:         #34D399;
-  --status-success-bg:      rgba(52, 211, 153, 0.10);
-  --status-success-border:  rgba(52, 211, 153, 0.26);
+  --status-success-bg:      rgba(52, 211, 153, 0.12);
+  --status-success-border:  rgba(52, 211, 153, 0.30);
 
   --status-warning:         #FBBF24;
-  --status-warning-bg:      rgba(251, 191, 36, 0.10);
-  --status-warning-border:  rgba(251, 191, 36, 0.26);
+  --status-warning-bg:      rgba(251, 191, 36, 0.12);
+  --status-warning-border:  rgba(251, 191, 36, 0.30);
 
   --status-danger:          #F87171;
-  --status-danger-bg:       rgba(248, 113, 113, 0.10);
-  --status-danger-border:   rgba(248, 113, 113, 0.28);
+  --status-danger-bg:       rgba(248, 113, 113, 0.12);
+  --status-danger-border:   rgba(248, 113, 113, 0.32);
 
   --status-info:            #38BDF8;
-  --status-info-bg:         rgba(56, 189, 248, 0.10);
-  --status-info-border:     rgba(56, 189, 248, 0.28);
+  --status-info-bg:         rgba(56, 189, 248, 0.12);
+  --status-info-border:     rgba(56, 189, 248, 0.32);
 
   --status-purple:          #A78BFA;
-  --status-purple-bg:       rgba(167, 139, 250, 0.10);
-  --status-purple-border:   rgba(167, 139, 250, 0.26);
+  --status-purple-bg:       rgba(167, 139, 250, 0.12);
+  --status-purple-border:   rgba(167, 139, 250, 0.30);
 
   --status-whatsapp:        #22C55E;
   --status-whatsapp-hover:  #16A34A;
@@ -104,10 +106,10 @@
   --radius-pill: 9999px;
 
   /* 5. Elevation & Shadows */
-  --shadow-sm:       0 1px 2px rgba(0, 0, 0, 0.30);
-  --shadow-md:       0 4px 12px rgba(0, 0, 0, 0.38);
-  --shadow-lg:       0 12px 28px rgba(0, 0, 0, 0.50);
-  --shadow-elevated: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 8px 24px rgba(0, 0, 0, 0.42);
+  --shadow-sm:       0 2px 8px rgba(0, 0, 0, 0.28);
+  --shadow-md:       0 6px 16px rgba(0, 0, 0, 0.36);
+  --shadow-lg:       0 16px 36px rgba(0, 0, 0, 0.48);
+  --shadow-elevated: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 8px 24px rgba(0, 0, 0, 0.42);
 
   /* 6. Motion */
   --ease-standard:     cubic-bezier(0.2, 0, 0, 1);
@@ -122,10 +124,42 @@
 
 :root[data-theme="light"] {
   color-scheme: light;
+
+  /* 1. Cool Tinted Canvas + Crisp Elevated White Cards */
+  --bg-canvas:          #F4F7FB;
+  --bg-surface-subtle:  #EEF2F7;
+  --bg-surface:         #FFFFFF;
+  --bg-surface-raised:  #FFFFFF;
+  --bg-surface-hover:   #E2E8F0;
+  --bg-input:           #FFFFFF;
+  --bg-overlay:         rgba(244, 247, 251, 0.88);
+
+  /* Hairline & Interactive Control Borders */
+  --border-subtle:      rgba(15, 23, 42, 0.10);
+  --border-strong:      rgba(15, 23, 42, 0.20);
+  --border-control:     #8492A6;
+  --border-hairline:    1px solid var(--border-subtle);
+  --border-focus:       #0369A1;
+
+  /* Typography Colors (restored 3-tier hierarchy) */
+  --text-primary:       #0F172A;
+  --text-secondary:     #334155;
+  --text-muted:         #526075;
+  --text-on-accent:     #FFFFFF;
+
+  /* Accent (Sky 700) */
+  --accent:             #0369A1;
+  --accent-hover:       #075985;
+  --accent-subtle:      rgba(3, 105, 161, 0.10);
+  --accent-muted:       rgba(3, 105, 161, 0.18);
+  --accent-border:      rgba(3, 105, 161, 0.30);
+  --focus-ring:         0 0 0 3px rgba(3, 105, 161, 0.22);
+
+  /* Accessible Light Semantic Status */
   --status-success:         #047857;
   --status-success-bg:      rgba(4, 120, 87, 0.10);
   --status-success-border:  rgba(4, 120, 87, 0.28);
-  --status-warning:         #B45309;
+  --status-warning:         #92400E;
   --status-warning-bg:      rgba(180, 83, 9, 0.10);
   --status-warning-border:  rgba(180, 83, 9, 0.28);
   --status-danger:          #B91C1C;
@@ -134,7 +168,15 @@
   --status-info:            #0369A1;
   --status-info-bg:         rgba(3, 105, 161, 0.08);
   --status-info-border:     rgba(3, 105, 161, 0.28);
-  --status-purple:          #7C3AED;
-  --status-purple-bg:       rgba(124, 58, 237, 0.10);
-  --status-purple-border:   rgba(124, 58, 237, 0.26);
+  --status-purple:          #6D28D9;
+  --status-purple-bg:       rgba(109, 40, 217, 0.09);
+  --status-purple-border:   rgba(109, 40, 217, 0.26);
+
+  /* Elevation & Shadows */
+  --shadow-sm:       0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md:       0 4px 12px rgba(15, 23, 42, 0.08);
+  --shadow-lg:       0 12px 28px rgba(15, 23, 42, 0.12);
+  --shadow-elevated: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 8px 24px rgba(15, 23, 42, 0.08);
+
+  scrollbar-color: var(--border-strong) var(--bg-canvas);
 }

@@ -566,12 +566,12 @@
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+    }, { threshold: 0.01, rootMargin: '0px 0px 160px 0px' });
 
     const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
     targets.forEach(el => {
       const rect = el.getBoundingClientRect();
-      if (rect.top > viewportHeight * 0.92) {
+      if (rect.top > viewportHeight + 120) {
         el.classList.add('reveal-pending');
         observer.observe(el);
       }
@@ -626,29 +626,51 @@
      8. SCROLL SPY & NAVIGATION DOCK SYNC
      ═══════════════════════════════════════════════════════════ */
   function setupScrollSpy() {
-    const targets = document.querySelectorAll('#about, #projects, #cv-skills, #experience, #skills, #contact');
-    const navItems = document.querySelectorAll('.nav-item');
-    const dockItems = document.querySelectorAll('.dock-item[data-section]');
-    if (!targets.length || !window.IntersectionObserver) return;
+    const targets = Array.from(document.querySelectorAll('#about, #projects, #cv-skills, #experience, #skills, #contact'));
+    const navItems = Array.from(document.querySelectorAll('.nav-item'));
+    const dockItems = Array.from(document.querySelectorAll('.dock-item[data-section]'));
+    if (!targets.length) return;
 
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const id = entry.target.id;
-          navItems.forEach(item => {
-            const href = item.getAttribute('href');
-            const matches = href === '#' + id || (href === '#cv-skills' && (id === 'experience' || id === 'skills'));
-            item.classList.toggle('active', matches);
-          });
-          dockItems.forEach(item => {
-            const sec = item.getAttribute('data-section');
-            item.classList.toggle('active', sec === id);
-          });
+    let ticking = false;
+    const updateActive = () => {
+      ticking = false;
+      const navHeight = masthead ? masthead.offsetHeight : 68;
+      const probeY = navHeight + Math.min(window.innerHeight * 0.25, 180);
+      const atBottom = (window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 24);
+
+      let activeId = targets[0].id;
+      if (atBottom) {
+        activeId = targets[targets.length - 1].id;
+      } else {
+        for (const target of targets) {
+          if (target.getBoundingClientRect().top <= probeY) {
+            activeId = target.id;
+          }
         }
-      });
-    }, { threshold: 0.2, rootMargin: '-12% 0px -45% 0px' });
+      }
 
-    targets.forEach(t => observer.observe(t));
+      navItems.forEach(item => {
+        const href = item.getAttribute('href');
+        const matches = href === '#' + activeId || (href === '#cv-skills' && (activeId === 'experience' || activeId === 'skills'));
+        item.classList.toggle('active', matches);
+      });
+      dockItems.forEach(item => {
+        const sec = item.getAttribute('data-section');
+        const matches = sec === activeId || (sec === 'exp' && activeId === 'experience');
+        item.classList.toggle('active', matches);
+      });
+    };
+
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateActive);
+      }
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    updateActive();
   }
 
   /* ═══════════════════════════════════════════════════════════
@@ -693,7 +715,7 @@
     });
 
     // Automatically close drawer when window is resized past mobile breakpoint
-    const mediaQuery = window.matchMedia('(min-width: 961px)');
+    const mediaQuery = window.matchMedia('(min-width: 1081px)');
     const handleBreakpoint = (e) => {
       if (e.matches && nav.classList.contains('open')) {
         closeMenu();
@@ -703,7 +725,7 @@
       mediaQuery.addEventListener('change', handleBreakpoint);
     } else {
       window.addEventListener('resize', () => {
-        if (window.innerWidth > 960 && nav.classList.contains('open')) {
+        if (window.innerWidth > 1080 && nav.classList.contains('open')) {
           closeMenu();
         }
       });
